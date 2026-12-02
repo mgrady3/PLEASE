@@ -88,8 +88,11 @@ uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
 uv run --locked python -m pytest please/io/tests please/model/tests -q
 ```
 
-No application installation, Qt binding, display, or source-file rewriting is
-needed for this test selection. The locked setup follows the owner's 2026-12-02
+No display, application installation, or source-file rewriting is needed. The
+complete selection imports PyQt6 for legacy helper and text-worker tests; the
+package reader/model and directed-line checks need no Qt binding. See
+[numerical evidence](numerical-checks.md) for the expanded selection and results.
+The locked setup follows the owner's 2026-12-02
 instruction to update dependencies and use PyQt6. Do not recreate the earlier
 historical environment for continued implementation.
 
@@ -104,7 +107,8 @@ superseded dependencies, not acceptance of the requested current runtime.
 `pkg_resources` was absent in that environment; existing test-only resource
 lookups now use `Path(__file__)`, preserving their assertions.
 
-Current-runtime verification on 2026-12-02 used Linux x86_64, CPython 3.15.2,
+Fixture-only current-runtime verification on 2026-12-02, before the numerical
+helper expansion, used Linux x86_64, CPython 3.15.2,
 NumPy 2.5.5, Pillow 13.0.0, PyYAML 6.0.4, Traits 7.3.0, and pytest 9.2.0.
 The combined selection again produced **38 passed, 2 strict xfailed, 0 skipped**.
 Both 16-bit image reproductions still fail at the intended pixel comparison.
@@ -122,7 +126,8 @@ checkout is installed editable in the environment. Sample paths resolve
 relative to the fixture module; no committed developer path is used.
 `git diff --exit-code -- TestData` passed after the checks.
 
-Remaining coverage belongs to the following focused changes: legacy stack
-readers and experiment parsing; scientific line, smoothing, extraction,
-normalization, axes, and export checks. The fixture helpers and hand answers
-support those checks but do not claim their production paths have executed yet.
+Direct line, crop, smoothing, and text-worker production paths have now executed;
+see [numerical evidence](numerical-checks.md) for their checks and reproduced
+defects. Legacy stack readers and experiment parsing, plus GUI extraction,
+normalization, axes, and export workflows belong to separate focused changes.
+This fixture record alone does not claim those workflows have executed.
