@@ -15,8 +15,8 @@
 From the repository root, use Python 3.15.2 and uv 0.13.12:
 
 - Install the locked runtime and development tools: `uv sync --locked`.
-- Run the verified model and commit-hook checks:
-  `uv run --locked python -m pytest please/model/tests scripts/tests`.
+- Run the verified runtime, model, and commit-hook checks:
+  `uv run --locked python -m pytest tests/runtime please/model/tests scripts/tests`.
 - Build the existing package: `uv build --no-sources`.
 - Optional notebook dependencies: `uv sync --locked --group notebooks`.
 
@@ -24,8 +24,14 @@ Use `--python /absolute/path/to/python3.15` when Python is not discoverable.
 Current uv can provision the pinned Python automatically; see
 [runtime evidence](docs/modernization/runtime.md) for isolated setup and exact
 execution results. No global Python installation is changed.
-The commands above require no display. At this dependency-only boundary the
-launcher still imports PyQt5 and fails; its separate PyQt6 migration is pending.
+On Ubuntu, install Qt's native EGL dependency before running GUI tests or the
+desktop: `sudo apt-get update`, then
+`sudo apt-get install --no-install-recommends -y libegl1` (from any directory).
+The tests use Qt's offscreen platform and require no display, but still need
+native Qt libraries. Start the desktop
+from the repository root with `uv run --locked python source/main.py`; it requires
+a working display. For bounded headless startup checks, set
+`QT_QPA_PLATFORM=offscreen` and use a timeout; a timeout is not shutdown acceptance.
 Reader tests still fail collection on their obsolete `pkg_resources` import;
 portable-fixture work owns that repair. Ruff and ty are installed, but their
 repository-wide enforcement remains a Phase 2 task.

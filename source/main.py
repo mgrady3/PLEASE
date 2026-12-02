@@ -15,7 +15,7 @@ import os
 import sys
 import time
 import traceback
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtGui, QtWidgets
 
 # Local Project imports
 from please import MainWindow
@@ -46,7 +46,7 @@ def main():
     imagedir = os.path.join(rootpath, "Images")
     splashimagepath = os.path.join(imagedir, "Splash-scaled.png")
     splashimage = QtGui.QPixmap(splashimagepath)
-    splashscreen = QtWidgets.QSplashScreen(splashimage, QtCore.Qt.WindowStaysOnTopHint)
+    splashscreen = QtWidgets.QSplashScreen(splashimage, QtCore.Qt.WindowType.WindowStaysOnTopHint)
     splashscreen.setMask(splashimage.mask())
 
     progressbar = QtWidgets.QProgressBar(splashscreen)
@@ -90,7 +90,7 @@ def main():
         # os.system(cmd)
         mw.viewer.setFocus()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec())
 
 
 if __name__ == '__main__':

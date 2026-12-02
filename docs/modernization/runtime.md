@@ -1,5 +1,9 @@
 # Current dependency baseline
 
+This report preserves the dependency-only checkpoint below. The subsequent
+`codex/phase1-pyqt6-runtime` change resolves its launcher import blocker and adds
+the current-runtime checks described at the end of this file.
+
 Recorded 2026-12-02 against application source
 `7c385ca53a1b7b1caac6b6c53aeff1ebd75eb0f5`, on the new
 `codex/phase1-current-runtime` branch. The original checkout was clean.
@@ -118,3 +122,72 @@ The other references were also checked through GitHub's refs API:
 `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`. The latter's manifest declares the
 used `python-version-file` input. All three manifests use Node 24. This is
 reference/input validation, not a substitute for a successful hosted CI rerun.
+
+## PyQt6 source compatibility checkpoint
+
+The descendant source change imports PyQt6 throughout the legacy application,
+uses scoped Qt6 enums, imports actions from `QtGui`, uses file dialogs from
+`QtWidgets`, and enters the event loop with `exec()`. It replaces the removed
+NumPy binary `fromstring` API with `frombuffer(...).copy()`, preserving unsigned
+values, byte-order interpretation, and writable-array behavior. None of the
+extraction, averaging, smoothing, normalization, or axis formulas changes.
+
+PyYAML 6 requires an explicit loader. `Experiment.fromFile` and its historical
+helper now use `safe_load`: ordinary data-only experiment YAML retains its
+semantics, while Python-specific YAML tags intentionally raise
+`yaml.constructor.ConstructorError`. This is an explicit configuration safety
+change, not a promise of complete schema validation.
+
+From the repository root after `uv sync --locked`:
+
+```sh
+uv run --locked python -m pytest tests/runtime please/model/tests scripts/tests
+uv run --locked python source/main.py
+```
+
+The first command passed all 34 tests on Python 3.15.2, PyQt6 6.12.1, Qt runtime
+6.12.1. The tests include real offscreen window construction, file-dialog cancel,
+and close; ordinary LEEM/LEED configuration defaults; rejection of Python YAML
+tags; and an unsigned 16-bit binary read above 255. Subprocess isolation prevents
+the legacy `source/please.py` module from shadowing the package during other tests.
+CI runs the same 34-test selection. Fresh review additionally reproduced two
+Qt6 enum regressions: configuration-window construction passed integer `0` to
+`setCheckState`, and four selection handlers compared mouse-button flags with
+integer `2`. The corrected code uses `setChecked(False)` and
+`Qt.MouseButton.RightButton`. Regressions open the actual configuration window
+and generate real Qt/pyqtgraph right-click events for all four handlers; these
+events must leave selections unchanged. A bounded audit found no other integer
+arguments/comparisons at the application's Qt enum call sites; the existing
+checkbox `stateChanged(int)` callback continues to receive an integer.
+
+The desktop command requires a display. The bounded command
+`timeout 10s env QT_QPA_PLATFORM=offscreen uv run --locked python source/main.py`
+reached the event loop and was stopped by the timeout (124), with only Qt offscreen
+`propagateSizeHints` warnings. That is startup evidence, not graceful-shutdown
+acceptance. The direct runtime test explicitly closes the window successfully.
+Current real-data workflow and performance evidence belongs in the separate
+baseline report; full desktop/platform acceptance remains open.
+
+## Ubuntu native Qt prerequisite
+
+GitHub Actions run [46966373545](https://github.com/mgrady3/PLEASE/actions/runs/46966373545)
+on Ubuntu 26.04 passed 28 checks and failed six GUI checks while importing PyQt6:
+`ImportError: libEGL.so.1: cannot open shared object file: No such file or directory`.
+The failure occurs before window construction; selecting Qt's offscreen platform
+does not remove its native library dependencies.
+
+Ubuntu's [libegl1 package](https://packages.ubuntu.com/resolute/libegl1) supplies
+the EGL runtime; its verified [amd64 file list](https://packages.ubuntu.com/en/resolute/amd64/libegl1/filelist)
+contains `/usr/lib/x86_64-linux-gnu/libEGL.so.1`. From any directory on Ubuntu,
+install it before running Qt:
+
+```sh
+sudo apt-get update
+sudo apt-get install --no-install-recommends -y libegl1
+```
+
+CI now runs these commands before the same runtime checks. No tests are skipped,
+and Python dependency versions and application source are unchanged. The local
+Fedora environment passes all 34 checks; the Ubuntu package setup must still be
+confirmed by a hosted CI rerun. This prerequisite does not establish interactive
+desktop support on every Linux display or graphics stack.

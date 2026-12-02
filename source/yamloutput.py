@@ -9,7 +9,7 @@ This file contains a widget which provides a user interface to create an Experim
 which will be saved and output as a .yaml file. This file can then be loaded by PLEASE to facilitate the
 loading of LEEM or LEED data sets.
 """
-from PyQt5 import QtCore, QtWidgets
+from PyQt6 import QtCore, QtWidgets
 
 
 class ExperimentYAMLOutput(QtWidgets.QWidget):
@@ -89,7 +89,7 @@ class ExperimentYAMLOutput(QtWidgets.QWidget):
         timeSeriesHBox = QtWidgets.QHBoxLayout()
         timeSeriesLabel = QtWidgets.QLabel("Interpret data as time series?")
         self.timeSeriesCheckBox = QtWidgets.QCheckBox("Enabled")
-        self.timeSeriesCheckBox.setCheckState(0)  # default to not time series
+        self.timeSeriesCheckBox.setChecked(False)  # default to not time series
         self.timeSeriesCheckBox.stateChanged.connect(self.enableDisableSettingsInput)
         timeSeriesHBox.addWidget(timeSeriesLabel)
         timeSeriesHBox.addStretch()

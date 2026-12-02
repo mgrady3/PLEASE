@@ -14,7 +14,7 @@ These methods are independent of the GUI and thus not contained in please.py
 import os
 import numpy as np
 from PIL import Image
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 
 class InvalidParameterError(Exception):
@@ -159,8 +159,8 @@ def process_LEEM_Data(dirname, ht=None, wd=None, bits=None, byte=None):
                 print("The paramters loaded from file were: bit size = {0}, byte order = {1}".format(bits, byte))
                 return None
 
-            arr_list.append(np.fromstring(f.read()[hdln:],
-                                          formatstring).reshape((ht, wd)))
+            arr_list.append(np.frombuffer(f.read()[hdln:],
+                                          formatstring).copy().reshape((ht, wd)))
     print('Creating 3D Array ...')
 
     dat_arr = np.dstack(arr_list)  # create 3D stack of all image files
@@ -422,7 +422,7 @@ def gen_dat_files(dirname=None, outdirname=None, ext=None,
             f.seek(0)
             # generate numpy friendly data format string: ex. '<u2' = little endian, unsigned integer, 2 bytes per pixel
             fmtstr = byte_order + 'u' + str(byte_depth)
-            data = np.fromstring(f.read()[header:], fmtstr).reshape((h, w))  # strip header information
+            data = np.frombuffer(f.read()[header:], fmtstr).copy().reshape((h, w))  # strip header information
             with open(os.path.join(outdirname, file.split('.')[0]+'.dat'), 'wb') as o:
                 data.tofile(o)  # store image data as raw binary file
     print("Done outputting dat files ...")
