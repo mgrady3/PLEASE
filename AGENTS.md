@@ -135,3 +135,5 @@ widgets without a display server. Strict expected failures record scientific
 and desktop defects; unexpected passes require review. See the
 [GUI evidence](docs/modernization/gui-characterization.md) for exact scope,
 counts, independent expectations and limitations.
+The same selection includes real worker/file exports with mocked dialog choices;
+see [export evidence](docs/modernization/export-characterization.md).

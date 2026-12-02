@@ -11,9 +11,11 @@ After the current-runtime `uv sync --locked`, run from the repository root:
 uv run --locked python -m pytest tests/gui -q -ra
 ```
 
-The actual execution used `/tmp/please-current-verify-env/bin/python` against
-this checkout: **14 passed, 17 xfailed**, 31 collected, no skips. Ruff's default
-checks pass for the added test files. The fixtures select Qt's `offscreen`
+The core plot/navigation selection recorded **14 passed, 17 xfailed**. With
+the [export/background checks](export-characterization.md), the current GUI
+selection reports **18 passed, 25 xfailed**, 43 collected, no skips, using
+`/tmp/please-current-verify-env/bin/python`. Ruff's default checks pass for
+the added test files. The fixtures select Qt's `offscreen`
 platform before creating the application, so a display server is unnecessary.
 The plugin's `propagateSizeHints` warning does not fail these checks.
 

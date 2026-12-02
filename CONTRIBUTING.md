@@ -144,6 +144,8 @@ after current-runtime setup. Fixtures select the offscreen platform; no display
 server is needed. This selection records strict expected failures rather than
 changing calculations. The [GUI evidence](docs/modernization/gui-characterization.md)
 lists executed cases and separates them from full desktop/platform acceptance.
+The selection also exercises real export workers and independently parses
+temporary files; see the [export evidence](docs/modernization/export-characterization.md).
 
 ### Communication
 The most important process of contributing to the PLEASE software package is maintaining communication. The github Issue tracker will be the primary method for discussion, however, I welcome communication via email as needed. Maintaining a constant channel of communication about current issues is important to the future development of this software.
