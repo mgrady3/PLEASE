@@ -1,0 +1,289 @@
+{
+  "source_commit": "7c385ca53a1b7b1caac6b6c53aeff1ebd75eb0f5",
+  "selection_rule": "First two .dat filenames in lexical order; subset retains source Min and Step and adjusts Max to two frames.",
+  "provenance": "Existing repository assets; original acquisition and independent redistribution permissions are not established. Synthetic generated samples already existed in the repository.",
+  "samples": [
+    {
+      "id": "actual-leem",
+      "configuration": "TestData/ActualDatasets/LEEM/Experiment.yaml",
+      "data_directory": "TestData/ActualDatasets/LEEM/Data",
+      "frame_count": 300,
+      "shape": [
+        600,
+        592
+      ],
+      "bits": 16,
+      "byteorder": "L",
+      "declared_energy": {
+        "Min": -9.9,
+        "Max": 20.0,
+        "Step": 0.1
+      },
+      "subset_energy": {
+        "Min": -9.9,
+        "Max": -9.8,
+        "Step": 0.1
+      },
+      "pixel_coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          296
+        ],
+        [
+          599,
+          591
+        ]
+      ],
+      "selected_frames": [
+        {
+          "filename": "20141023_01_000.dat",
+          "sha256": "542fbb4f282144463486c5ab3eacd4b00e15975689fe5a1e397dd95819c45812",
+          "bytes": 710920,
+          "inferred_header_bytes": 520,
+          "pixels": [
+            98,
+            824,
+            104
+          ]
+        },
+        {
+          "filename": "20141023_01_001.dat",
+          "sha256": "b61ef2bcb4064ebf2ae90b8618959fe507bd16d27ee1d7758a66fff344f3a5fd",
+          "bytes": 710920,
+          "inferred_header_bytes": 520,
+          "pixels": [
+            96,
+            799,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actual-leed",
+      "configuration": "TestData/ActualDatasets/LEED/Experiment.yaml",
+      "data_directory": "TestData/ActualDatasets/LEED/Data",
+      "frame_count": 260,
+      "shape": [
+        544,
+        576
+      ],
+      "bits": 16,
+      "byteorder": "L",
+      "declared_energy": {
+        "Min": 20.0,
+        "Max": 149.5,
+        "Step": 0.5
+      },
+      "subset_energy": {
+        "Min": 20.0,
+        "Max": 20.5,
+        "Step": 0.5
+      },
+      "pixel_coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          272,
+          288
+        ],
+        [
+          543,
+          575
+        ]
+      ],
+      "selected_frames": [
+        {
+          "filename": "LEED_IV__000_000.dat",
+          "sha256": "1be3e1cacd01dbf8b2808101c9cd7075e870653df78ebdb85634d9ae46dd9028",
+          "bytes": 626688,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            255,
+            99,
+            255
+          ]
+        },
+        {
+          "filename": "LEED_IV__000_001.dat",
+          "sha256": "38bdc3fe21340c2e744f3e1785fc6757e123e1dc53a6002dae5b91ce0a06d1eb",
+          "bytes": 626688,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            255,
+            161,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-leem",
+      "configuration": "TestData/TestDataSets/LEEMTestData/Experiment.yaml",
+      "data_directory": "TestData/TestDataSets/LEEMTestData/dat",
+      "frame_count": 100,
+      "shape": [
+        600,
+        600
+      ],
+      "bits": 8,
+      "byteorder": "B",
+      "declared_energy": {
+        "Min": 0.0,
+        "Max": 100.0,
+        "Step": 1.0
+      },
+      "subset_energy": {
+        "Min": 0.0,
+        "Max": 1.0,
+        "Step": 1.0
+      },
+      "pixel_coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          599,
+          599
+        ]
+      ],
+      "selected_frames": [
+        {
+          "filename": "test0.dat",
+          "sha256": "89fa54e77489ab23123bdf4325257c9402fbf4ef45855742922196983a69e966",
+          "bytes": 360000,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "filename": "test1.dat",
+          "sha256": "89fa54e77489ab23123bdf4325257c9402fbf4ef45855742922196983a69e966",
+          "bytes": 360000,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            0,
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-leed",
+      "configuration": "TestData/TestDataSets/LEEDTestData/Experiment.yaml",
+      "data_directory": "TestData/TestDataSets/LEEDTestData/dat",
+      "frame_count": 100,
+      "shape": [
+        600,
+        600
+      ],
+      "bits": 8,
+      "byteorder": "B",
+      "declared_energy": {
+        "Min": 0.0,
+        "Max": 100.0,
+        "Step": 1.0
+      },
+      "subset_energy": {
+        "Min": 0.0,
+        "Max": 1.0,
+        "Step": 1.0
+      },
+      "pixel_coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          599,
+          599
+        ]
+      ],
+      "selected_frames": [
+        {
+          "filename": "test0.dat",
+          "sha256": "1eef1a51e845262fc7741862d13536335cb729d44c966e176a709ee7c594be20",
+          "bytes": 360000,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            0,
+            250,
+            0
+          ]
+        },
+        {
+          "filename": "test1.dat",
+          "sha256": "1eef1a51e845262fc7741862d13536335cb729d44c966e176a709ee7c594be20",
+          "bytes": 360000,
+          "inferred_header_bytes": 0,
+          "pixels": [
+            0,
+            250,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "package_reader_fixtures": {
+    "raw": "please/io/tests/data/20141023_01_100.dat",
+    "raw_sha256": "b3311621fdb5d4dd7514159ebe257ebbbbcfddbc360175183867e361dc51c84d",
+    "png": "please/io/tests/data/20141023_01_100.png",
+    "png_sha256": "f516054ab730520eb98280e137ae9ae493c31b443ab0ec91ce29f454f894a0dc",
+    "shape": [
+      600,
+      592
+    ],
+    "raw_bits": 16,
+    "raw_byteorder": "L",
+    "raw_inferred_header_bytes": 520,
+    "png_mode": "I",
+    "pixel_coordinates": [
+      [
+        0,
+        0
+      ],
+      [
+        300,
+        296
+      ],
+      [
+        599,
+        591
+      ]
+    ],
+    "raw_pixels": [
+      96,
+      981,
+      105
+    ],
+    "png_pixels": [
+      70,
+      12630,
+      198
+    ],
+    "raw_range": [
+      93,
+      4266
+    ]
+  }
+}

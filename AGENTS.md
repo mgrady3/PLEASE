@@ -106,3 +106,19 @@ Lengths count Unicode code points, including spaces/tabs; LF/CRLF terminators do
 not count. The first nonblank line is the title. The hook enforces line lengths
 and rejects an empty message; the remaining commit conventions still require review.
 See [contributor instructions](CONTRIBUTING.md#commit-message-hook) for setup details.
+
+## Characterization checks
+
+From the repository root, after the current-runtime setup (`uv sync --locked`):
+
+```sh
+uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
+uv run --locked python -m pytest please/io/tests please/model/tests -q
+```
+
+These reader/model checks need no Qt binding or display. The 16-bit PNG and TIFF
+scientific assertions are strict expected failures for reproduced defect
+`PHY-001`; an unexpected pass must be reviewed. Full legacy GUI collection is
+not part of these commands. See [fixtures.md](docs/modernization/fixtures.md#running-the-checks)
+for current-runtime and relocated-checkout evidence. Do not recreate the
+superseded historical environment for continued implementation.

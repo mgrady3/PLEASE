@@ -1,7 +1,6 @@
 """ Unit tests for File I/O helper functions """
 
-import os
-import pkg_resources
+from pathlib import Path
 from unittest import TestCase
 
 from please.io.utils import get_file_extension, is_image_file, is_raw_file
@@ -11,14 +10,9 @@ class TestIOUtils(TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw_data_file = pkg_resources.resource_filename(
-            'please.io.tests',
-            os.path.join('data', '20141023_01_100.dat')
-        )
-        cls.img_file = pkg_resources.resource_filename(
-            'please.io.tests',
-            os.path.join('data', '20141023_01_100.png')
-        )
+        data_directory = Path(__file__).parent / 'data'
+        cls.raw_data_file = data_directory / '20141023_01_100.dat'
+        cls.img_file = data_directory / '20141023_01_100.png'
         cls.no_extension = '/home/user/some_other_file'
 
     def test_get_file_extension(self):

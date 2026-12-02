@@ -111,5 +111,27 @@ Contributions for documentation are welcome and encouraged. Documentation should
 ### Testing
 For all changes that are not simple and trivial, I prefer that the code be tested across all operating systems if possible. The three OS that I use for testing are OS X (version 9 or higher), Windows 10, and Ubuntu 16.04. If you do not have acces to these OS, please contact me for help in testing the new changes.
 
+### Characterization tests during modernization
+
+Work on modernization topics starts from `codex/modernize-python`; PRs target
+that branch or a topic descended from it. Do not target `master` with unfinished
+modernization work. This overrides the older general branch guidance above.
+
+After `uv sync --locked`, run from the repository root:
+
+```sh
+uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
+uv run --locked python -m pytest please/io/tests please/model/tests -q
+```
+
+No display or Qt binding is required for this selection. The reproduced 16-bit
+image defect has two strict expected failures; a pass is a reason to review the
+defect and remove its marker. Tests create data and relocated YAML under pytest
+temporary directories, never by rewriting tracked `TestData` configurations.
+These commands do not claim GUI acceptance or establish Phase 2's CI policy.
+The [fixture record](docs/modernization/fixtures.md#running-the-checks) records
+current-dependency execution and a relocated-checkout check. Use the current
+runtime setup rather than superseded historical dependencies.
+
 ### Communication
 The most important process of contributing to the PLEASE software package is maintaining communication. The github Issue tracker will be the primary method for discussion, however, I welcome communication via email as needed. Maintaining a constant channel of communication about current issues is important to the future development of this software.
