@@ -53,7 +53,7 @@ sample identity and do not validate instrument header semantics.
 | Actual LEED | `TestData/ActualDatasets/LEED/Data`, 260 | `(544,576)`, uint16, L | 20.0 to 149.5 by 0.5; first two names use 20.0, 20.5 |
 | Generated LEEM | `TestData/TestDataSets/LEEMTestData/dat`, 100 | `(600,600)`, uint8, B | YAML 0 to 100 by 1 implies 101 samples; copied two-frame subset uses 0, 1 |
 | Generated LEED | `TestData/TestDataSets/LEEDTestData/dat`, 100 | `(600,600)`, uint8, B | Same 100/101 mismatch; copied subset uses 0, 1 |
-| Package fixtures | `please/io/tests/data`, one raw and one PNG | `(600,592)`; raw uint16 L; PNG opens in mode `I` | Individual frames; no axis metadata supplied |
+| Package fixtures | `please/io/tests/data`, one raw and one PNG | `(600,592)`; raw uint16 L; PNG opens in mode `I;16` with Pillow 13.0.0 | Individual frames; no axis metadata supplied |
 
 Actual LEEM's `Data/png` subdirectory is not a raw frame. Selection uses only
 `.dat` files and does not recursively collect the PNG directory. The generated

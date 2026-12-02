@@ -256,7 +256,8 @@
     "raw_bits": 16,
     "raw_byteorder": "L",
     "raw_inferred_header_bytes": 520,
-    "png_mode": "I",
+    "png_mode": "I;16",
+    "png_mode_pillow_version": "13.0.0",
     "pixel_coordinates": [
       [
         0,
