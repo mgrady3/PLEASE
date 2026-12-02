@@ -72,16 +72,22 @@ Background radius is 1, with distance `5+10+1=16` and angle
 The fixture writes only the center pixel of background j in frame j to j+1
 (j=0..11). Beam centers receive 13 in frame 12 and 14 in frame 13.
 Every other pixel is zero. These literals construct the data before invoking
-selection. Actual centers and radii must match the literals in fixture setup;
-geometry failures therefore cannot be swallowed by scientific xfail markers.
+selection. Actual centers and radii must match the literals in fixture setup.
+The initial audit used assertions here, which pytest's `raises=AssertionError`
+xfail also catches during setup. Review reproduced this masking defect. The
+corrected fixture uses `pytest.fail` for geometry/radius mismatches, whose
+exception does not match the scientific xfail allowance. Parsed header, exact
+fourteen-row/two-column shape and literal energy-axis prerequisites likewise
+use `pytest.fail`; only the intensity comparison raises `AssertionError`.
 Neither image values nor expected curves use production-returned geometry.
 
 `test_background_export_every_intensity[position-window]` has positions
 `left,right` and windows `beam,0,1,2,3,4,5` (14 nodes). Each exports one beam
 and six backgrounds through real Viewer/WorkerThread calls. Selecting the
 right beam alone avoids conflating its amplitude with the two-beam association
-defect. CSV parsing compares all fourteen rows, both numeric columns and the
-header, with `rtol=atol=1e-12`; expected intensities are zero except:
+defect. CSV parsing checks the header, exact row/column count and energy axis
+before comparing all fourteen intensities with `rtol=atol=1e-12`;
+expected intensities are zero except:
 
 | Export | Nonzero frame | Intended intensity | Actual intensity | ID |
 | --- | --- | --- | --- | --- |
@@ -112,3 +118,32 @@ No skips, collection errors or unexpected failures in the marked runs.
 `ruff check tests/gui/test_exports.py` and `git diff --check` pass. The existing
 AGENTS.md GUI command and prerequisites are unchanged. PHY-002 remains owned
 by Phase 3; PHY-008 remains owned by Phases 3/4.
+
+### Prerequisite mutation verification
+
+Review of initial audit commit `2954ee4` exposed an xfail-masking defect:
+changing the first background center only when the right beam was selected
+alone from `(130,96)` to `(131,96)` still produced 9 passes and 27 xfails.
+The seven right-beam cases incorrectly reported setup assertions as PHY-002.
+The correction above leaves the scientific expectations unchanged.
+
+On 2026-12-02 an ephemeral pytest plugin repeated that mutation through a
+wrapper around `Viewer.LEEDAutoBackgroundSelection2`, conditional on
+`viewer.LEEDclickpos == [(130,80)]`. A second variant replaced only its first
+background radius with 2. Three parser-boundary variants wrapped `read_curve`
+under the same condition: header `['t','I']`, first energy value `0.5`, or
+removal of the final row. They do not alter fixture or expected values.
+Each variant ran the entire `tests/gui/test_exports.py -q` selection:
+
+| Mutation | Corrected result |
+| --- | --- |
+| First right-only center `(131,96)` | 9 passed, 20 xfailed, 7 setup errors |
+| First right-only background radius 2 | 9 passed, 20 xfailed, 7 setup errors |
+| Right-only file header | 7 failed, 9 passed, 20 xfailed |
+| Right-only first energy sample | 7 failed, 9 passed, 20 xfailed |
+| Right-only missing final row | 7 failed, 9 passed, 20 xfailed |
+
+Every variant exited nonzero; none converted a prerequisite regression into
+PHY-002. The plugin was temporary and is not part of the suite. The normal
+exports selection still gives 9 passed/27 xfailed, and the unmarked focused
+selection still gives 6 passed/20 failed/10 deselected as recorded above.

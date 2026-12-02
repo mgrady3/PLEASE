@@ -101,10 +101,24 @@ def make_background_exports(viewer, monkeypatch, tmp_path, beams):
         select_beam(viewer, 80, (50, 130)[beam], radius=5)
     viewer.LEEDAutoBackgroundSelection2()
     expected_centers = [center for beam in beams for center in BACKGROUND_CENTERS[beam * 6 : beam * 6 + 6]]
-    assert viewer.LEEDBackgroundcenters == expected_centers
-    assert [item[3] for item in viewer.LEEDBackgroundrects] == [1] * len(expected_centers)
+    if viewer.LEEDBackgroundcenters != expected_centers:
+        pytest.fail(f"Background centers differ from literal geometry: {viewer.LEEDBackgroundcenters}")
+    if [item[3] for item in viewer.LEEDBackgroundrects] != [1] * len(expected_centers):
+        pytest.fail("Background radii differ from the independent radius-one expectation")
     export_curves(viewer, monkeypatch, tmp_path, "LEED")
     return tmp_path
+
+
+def read_background_intensity(path):
+    header, rows = read_curve(path)
+    if header != ["E", "I"]:
+        pytest.fail(f"Unexpected export header in {path.name}: {header}")
+    values = np.asarray(rows)
+    if values.shape != (14, 2):
+        pytest.fail(f"Expected fourteen two-column rows in {path.name}, got {values.shape}")
+    if not np.array_equal(values[:, 0], np.arange(14)):
+        pytest.fail(f"Unexpected energy axis in {path.name}: {values[:, 0]}")
+    return values[:, 1]
 
 
 @pytest.fixture
@@ -127,11 +141,10 @@ def test_background_export_every_intensity(single_beam_background_exports, windo
     directory, beam = single_beam_background_exports
     frame = 12 + beam if window == "beam" else beam * 6 + window
     name = "curvebeam_0.txt" if window == "beam" else f"curvebeam_0bkgd_{window}.txt"
-    header, rows = read_curve(directory / name)
-    assert header == ["E", "I"]
-    expected = np.column_stack((np.arange(14), np.zeros(14)))
-    expected[frame, 1] = (frame + 1) / (121 if window == "beam" else 9)
-    np.testing.assert_allclose(rows, expected, rtol=1e-12, atol=1e-12)
+    intensity = read_background_intensity(directory / name)
+    expected = np.zeros(14)
+    expected[frame] = (frame + 1) / (121 if window == "beam" else 9)
+    np.testing.assert_allclose(intensity, expected, rtol=1e-12, atol=1e-12)
 
 
 def test_background_export_preserves_filenames_and_rows(background_exports):
@@ -161,9 +174,7 @@ def test_background_export_preserves_filenames_and_rows(background_exports):
 )
 @pytest.mark.parametrize("background", range(6))
 def test_export_associates_each_background_with_its_beam(background_exports, beam, background):
-    _, rows = read_curve(background_exports / f"curvebeam_{beam}bkgd_{background}.txt")
-
-    intensity = np.array(rows)[:, 1]
+    intensity = read_background_intensity(background_exports / f"curvebeam_{beam}bkgd_{background}.txt")
     expected = np.zeros(14)
     expected[beam * 6 + background] = 1
     # Remove only total amplitude so ownership is independent of PHY-002.
