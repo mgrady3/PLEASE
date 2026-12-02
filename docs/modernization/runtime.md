@@ -145,12 +145,20 @@ uv run --locked python -m pytest tests/runtime please/model/tests scripts/tests
 uv run --locked python source/main.py
 ```
 
-The first command passed all 29 tests on Python 3.15.2, PyQt6 6.12.1, Qt runtime
+The first command passed all 34 tests on Python 3.15.2, PyQt6 6.12.1, Qt runtime
 6.12.1. The tests include real offscreen window construction, file-dialog cancel,
 and close; ordinary LEEM/LEED configuration defaults; rejection of Python YAML
 tags; and an unsigned 16-bit binary read above 255. Subprocess isolation prevents
 the legacy `source/please.py` module from shadowing the package during other tests.
-CI runs the same 29-test selection.
+CI runs the same 34-test selection. Fresh review additionally reproduced two
+Qt6 enum regressions: configuration-window construction passed integer `0` to
+`setCheckState`, and four selection handlers compared mouse-button flags with
+integer `2`. The corrected code uses `setChecked(False)` and
+`Qt.MouseButton.RightButton`. Regressions open the actual configuration window
+and generate real Qt/pyqtgraph right-click events for all four handlers; these
+events must leave selections unchanged. A bounded audit found no other integer
+arguments/comparisons at the application's Qt enum call sites; the existing
+checkbox `stateChanged(int)` callback continues to receive an integer.
 
 The desktop command requires a display. The bounded command
 `timeout 10s env QT_QPA_PLATFORM=offscreen uv run --locked python source/main.py`

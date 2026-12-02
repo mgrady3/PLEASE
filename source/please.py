@@ -1485,9 +1485,9 @@ class Viewer(QtWidgets.QWidget):
 
     def handleLEEMWindow(self, event):
         """Use mouse mouse clicks to generate rectangular window for I(V) extraction."""
-        if not self.hasdisplayedLEEMdata or event.currentItem is None or event.button() == 2:
+        if not self.hasdisplayedLEEMdata or event.currentItem is None:
             return
-        if event.button() == 2:
+        if event.button() == QtCore.Qt.MouseButton.RightButton:
             return  # filter out right click events
         if len(self.qcolors) <= len(self.LEEMRects):
             print("Maximum number of LEEM Selections reached. Please clear current selection.")
@@ -1647,7 +1647,7 @@ class Viewer(QtWidgets.QWidget):
         """Create QGraphicsLineItem objects from user click positions."""
         if not self.hasdisplayedLEEMdata:
             return
-        if event.button() == 2:
+        if event.button() == QtCore.Qt.MouseButton.RightButton:
             return  # filter out right click events
         if len(self.qcolors) <= len(self.LEEMLines):
             print("Maximum number of LEEM Line Selection reached. Please clear current selections.")
@@ -1728,7 +1728,7 @@ class Viewer(QtWidgets.QWidget):
         if not self.hasdisplayedLEEMdata:
             return
 
-        if event.button() == 2:
+        if event.button() == QtCore.Qt.MouseButton.RightButton:
             return  # filter out 'right click' events
 
         # clicking outside image area may cause event.currentItem
@@ -1855,7 +1855,7 @@ class Viewer(QtWidgets.QWidget):
         if not self.hasdisplayedLEEDdata or event.currentItem is None:
             return
 
-        if event.button() == 2:
+        if event.button() == QtCore.Qt.MouseButton.RightButton:
             return  # filter out 'right click' events
 
         # Ensure number of LEED windows remains less than the max colors

@@ -45,6 +45,73 @@ app.quit()
     )
 
 
+def test_experiment_config_window_opens_with_time_series_disabled():
+    run_source(
+        """
+from PyQt6 import QtWidgets
+from please import MainWindow
+
+app = QtWidgets.QApplication([])
+window = MainWindow()
+window.viewer.createExperimentConfigFile()
+app.processEvents()
+generator = window.viewer.yamlwidget
+assert generator.isVisible()
+assert not generator.timeSeriesCheckBox.isChecked()
+assert not generator.timeStepText.isEnabled()
+generator.close()
+window.close()
+app.quit()
+"""
+    )
+
+
+@pytest.mark.parametrize(
+    "handler",
+    ["handleLEEMClick", "handleLEEMWindow", "handleLEEMLineProfile", "handleLEEDClick"],
+)
+def test_right_click_does_not_create_a_selection(handler):
+    run_source(
+        """
+import sys
+from PyQt6 import QtCore, QtTest, QtWidgets
+import pyqtgraph as pg
+from please import MainWindow
+
+app = QtWidgets.QApplication([])
+window = MainWindow()
+viewer = window.viewer
+viewer.hasdisplayedLEEMdata = True
+viewer.hasdisplayedLEEDdata = True
+plot = pg.PlotWidget()
+plot.setMenuEnabled(False)
+plot.show()
+app.processEvents()
+clicks = []
+plot.scene().sigMouseClicked.connect(clicks.append)
+QtTest.QTest.mouseClick(
+    plot.viewport(), QtCore.Qt.MouseButton.RightButton,
+    pos=plot.viewport().rect().center(),
+)
+app.processEvents()
+assert len(clicks) == 1
+assert clicks[0].currentItem is not None
+getattr(viewer, sys.argv[1])(clicks[0])
+assert viewer.LEEMclicks == viewer.LEEDclicks == 0
+assert not viewer.LEEMselections
+assert not viewer.LEEMcircs
+assert not viewer.LEEMRects
+assert not viewer.LEEMLines
+assert not viewer.LEEDclickpos
+assert not viewer.LEEDrects
+plot.close()
+window.close()
+app.quit()
+""",
+        handler,
+    )
+
+
 @pytest.mark.parametrize("kind", ["LEEM", "LEED"])
 def test_plain_experiment_yaml_keeps_legacy_defaults(tmp_path, kind):
     sample = SOURCE.parent / "TestData" / "ActualDatasets" / kind / "Experiment.yaml"

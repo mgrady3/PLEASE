@@ -89,7 +89,7 @@ class ExperimentYAMLOutput(QtWidgets.QWidget):
         timeSeriesHBox = QtWidgets.QHBoxLayout()
         timeSeriesLabel = QtWidgets.QLabel("Interpret data as time series?")
         self.timeSeriesCheckBox = QtWidgets.QCheckBox("Enabled")
-        self.timeSeriesCheckBox.setCheckState(0)  # default to not time series
+        self.timeSeriesCheckBox.setChecked(False)  # default to not time series
         self.timeSeriesCheckBox.stateChanged.connect(self.enableDisableSettingsInput)
         timeSeriesHBox.addWidget(timeSeriesLabel)
         timeSeriesHBox.addStretch()
