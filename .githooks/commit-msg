@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Reject commit messages exceeding the repository's title and body line limits."""
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+from typing import List, Optional, Sequence
+
+
+TITLE_LIMIT = 50
+BODY_LIMIT = 72
+
+
+def lint_message(message: str) -> List[str]:
+    """Check physical line lengths without changing the message.
+
+    Parameters
+    ----------
+    message : str
+        UTF-8 message text, with either LF or CRLF line endings.
+
+    Returns
+    -------
+    list of str
+        Diagnostics containing the original line number and character limit.
+    """
+    errors = []
+    found_title = False
+    for number, line in enumerate(message.replace("\r\n", "\n").split("\n"), 1):
+        is_title = not found_title and bool(line.strip(" \t\r\v\f"))
+        kind = "title" if is_title else "body"
+        limit = TITLE_LIMIT if is_title else BODY_LIMIT
+        found_title = found_title or is_title
+        if len(line) > limit:
+            errors.append(
+                "line {}: {} has {} characters (maximum {})".format(
+                    number, kind, len(line), limit
+                )
+            )
+    if not found_title:
+        errors.append("message has no title")
+    return errors
+
+
+def _comment_stripped_title(message: str) -> str:
+    mode = subprocess.run(
+        ["git", "config", "--get", "core.commentChar"],
+        capture_output=True, timeout=10,
+    )
+    if mode.returncode not in (0, 1):
+        raise ValueError("cannot read Git comment configuration")
+    if mode.stdout.strip() == b"auto":
+        raise ValueError("set an explicit core.commentChar instead of auto for title validation")
+    cleaned = subprocess.run(
+        ["git", "stripspace", "--strip-comments"],
+        input=message.encode("utf-8"), capture_output=True, check=True, timeout=10,
+    )
+    return cleaned.stdout.decode("utf-8").split("\n", 1)[0]
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    """Read a message file and report violations to standard error.
+
+    Parameters
+    ----------
+    argv : sequence of str, optional
+        Command-line arguments; defaults to the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success, one for violations, or two for a file/configuration error.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("message_file", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        message = args.message_file.read_bytes().decode("utf-8")
+    except (OSError, UnicodeError) as error:
+        print("commit-msg: cannot read UTF-8 message: {}".format(error), file=sys.stderr)
+        return 2
+
+    errors = lint_message(message)
+    try:
+        cleaned_title = _comment_stripped_title(message)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print("commit-msg: cannot validate Git comment cleanup: {}".format(error), file=sys.stderr)
+        return 2
+    if len(cleaned_title) > TITLE_LIMIT and not any("title has" in error for error in errors):
+        errors.append(
+            "title after Git comment cleanup has {} characters (maximum {})".format(
+                len(cleaned_title), TITLE_LIMIT
+            )
+        )
+    if errors:
+        print("commit-msg: message rejected:", file=sys.stderr)
+        for error in errors:
+            print("  {}: {}".format(args.message_file, error), file=sys.stderr)
+        print(
+            "Shorten the title to 50 characters and wrap body lines at 72.\n"
+            "All lines count, including comments, URLs, and trailers.\n"
+            "Use git commit --no-status to omit generated editor status lines.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

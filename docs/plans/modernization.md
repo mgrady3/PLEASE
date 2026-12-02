@@ -46,6 +46,29 @@ Update contributor instructions to describe this workflow. Remote publication an
 
 ## Phased delivery
 
+### Detailed phase plans
+
+The following files expand this roadmap into implementation work packages, repository evidence, verification cases, and completion checklists. They are plans, not records of completed modernization. The deeper inspection was performed on `codex/modernize-python` at `3857750`, whose application code is unchanged from the baseline above.
+
+| Phase | Detailed plan | Main handoff |
+| --- | --- | --- |
+| 1 | [Establish behavior and scientific expectations](modernization/phase-1-behavior-and-scientific-expectations.md) | Workflow inventory, portable reference fixtures, scientific contracts, and defect reproductions |
+| 2 | [Modernize runtime and tooling](modernization/phase-2-runtime-and-tooling.md) | Reproducible environment, installed GUI entry point, compatibility evidence, and CI |
+| 3 | [Consolidate typed scientific modules](modernization/phase-3-typed-scientific-modules.md) | Verified readers, configuration, extraction, transformations, and exports used by the GUI |
+| 4 | [Restore desktop reliability](modernization/phase-4-desktop-reliability.md) | Consistent application state, recoverable background work, GUI acceptance, and measured responsiveness |
+| 5 | [Package, document, and release](modernization/phase-5-package-document-and-release.md) | Tested release artifacts, worked examples, accurate support claims, and release acceptance |
+
+Execute the phase gates in order. Investigation, fixture design, documentation, and packaging experiments can overlap where they do not depend on unresolved semantics. Phase 2 delivers basic packaging and startup; Phase 5 verifies the final distribution. Phase 1 defines scientific contracts; Phase 3 implements and verifies the calculations; Phase 4 verifies their use through the desktop. Failures discovered downstream return to the owning phase with regression evidence.
+
+Use these evidence rules for every phase:
+
+- Mark observations as static inspection, independently calculated expectation, executed result, or proposed behavior. Historical output cannot serve as the oracle for a known defect.
+- Record source revision, environment, input/fixture identity, command or manual steps, expected versus actual result, and reviewer/date for each completion gate. Proposed execution records live under `docs/modernization/`; tests and fixtures remain executable repository assets.
+- Keep gates open when evidence is missing or a required platform/test is skipped. A documented blocker explains incompleteness; it does not convert it into acceptance. Any changed scope or supported behavior must be an explicit decision.
+- Treat paths, test names, and commands for future modules as proposed until their owning phase creates them. Each phase must leave a reproducible verification procedure for its successor.
+- Maintain [AGENTS.md](../../AGENTS.md) in the same change that introduces or changes working setup, startup, test, lint, format, type-check, or build commands. Each phase verifies that its current commands, prerequisites, and relevant code-layout guidance agree with CI and contributor documentation; keep unimplemented commands in these plans.
+- Preserve reviewable PR boundaries between mechanical moves, runtime changes, scientific corrections, and GUI behavior. All temporary migration exceptions need a reason, an owner, and a removal point.
+
 ### Phase 1 Establish behavior and scientific expectations
 
 Inventory implemented workflows and distinguish them from documented intentions, unfinished work, and known defects. Attempt an isolated runnable historical baseline; if startup is blocked, record the blocker and characterize independently callable readers and numerical routines while preparing the smallest runtime repair.

@@ -16,6 +16,54 @@ To aid the process of reporting bugs in the software, a method is provided to wr
 ## Contributing Changes
 Changes to the code should ideally happen in a separate branch from the master branch. The branch should be given a descriptive name to detail what change or feature is being worked on. I prefer that branches involving code changes, feature additions, and bugfixes be prefixed with 'dev_' to indicate that the branch is a development branch and thus may not be stable or up to date with the master.
 
+### Commit message hook
+
+Commit titles must be at most **50 characters**, including the prefix, and body
+lines at most **72 characters**, following the `git-commit-messages` skill.
+The repository's `.githooks/commit-msg` checks these limits using only Python's
+standard library. It requires Python 3.7 or newer available as `python3` on `PATH`;
+the application environment and its scientific/GUI dependencies are unnecessary.
+
+Enable it once per clone, from the repository root:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+Before using this command in an existing clone, inspect `git config --get
+core.hooksPath` and the current hooks directory. Configuring a different hooks
+directory replaces Git's hook lookup path; preserve any existing hooks. The
+tracked hook must be executable on Unix (`chmod +x .githooks/commit-msg`).
+This setting is local to the clone and is not automatically copied by cloning.
+
+Check a proposed message or run the hook's tests without creating a repository
+commit:
+
+```sh
+python3 .githooks/commit-msg /path/to/message.txt
+python3 -m unittest discover -s scripts/tests -v
+```
+
+Tests use disposable repositories for actual accepted/rejected commit attempts.
+The hook reports each offending line, its character count, and its limit; it
+does not rewrite the message. UTF-8 Unicode code points are counted, including
+spaces and tabs, with LF/CRLF terminators excluded. The first nonblank line is
+the title; the first line after Git's comment stripping must also fit the title
+limit, so a leading comment cannot disguise an overlong title. Explicit custom
+comment markers are supported; `core.commentChar=auto` is rejected because Git
+does not pass its selected marker to the hook. Keep the default `#` or configure
+an explicit marker. URLs, trailers, comments, and merge/fixup messages receive the
+same limits. Other conventions in `AGENTS.md`, including the prefix and required
+body, remain review requirements rather than additional hook rules.
+
+The hook deliberately checks the supplied file before cleanup, so cleanup mode
+overrides cannot exempt long comment or scissors-section lines. For editor-based
+commits, use `git commit --no-status` and omit verbose diff output, or remove
+generated commentary that exceeds the limits. Normal Git cleanup varies with
+editor use and `--cleanup`; see [Git's cleanup documentation](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---cleanupmode).
+As with other local `commit-msg` hooks, `--no-verify` can bypass it; this is not a
+server-side requirement. See [Git's hook documentation](https://git-scm.com/docs/githooks#_commit_msg).
+
 ### Code Changes, Bug fixes, and Feature Additions
 To contribute a new feature, a refactoring of the code, or a bug fix, please first use the Issue tracker to open a discussion. Here we can choose the best course of action. Generally, if the bug/feature is not something I will work on myself I will ask that you place a pull request (PR). In your PR, you can then create a new branch based off the master with an appropriately named title. You may then make the required changes to any and all files. I will try to review pull requests in a timely manner and determine if the changes should be implemented and merged to the master branch.
 
