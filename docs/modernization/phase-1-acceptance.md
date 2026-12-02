@@ -62,12 +62,33 @@ The tested revision combines prior integration
 - `2954ee4c85e84c731a4076a50f1d2f1799942a07`: independent background values.
 - `d5ca8362a37bc9ebe276e1103454549e84a2e475`: prerequisite failure guards.
 
-To reconstruct locally without changing a published branch, create a detached
-worktree at `69be18e`, cherry-pick the three source commits above in order,
-install the recorded locked environment, and run the command above (or replace
-the interpreter prefix with `uv run --locked python`). Cherry-picking produces
-a new integration SHA but the same tested source tree. These documentation-only
-acceptance/ledger additions do not alter that scientific/runtime source tree.
+To reproduce from a clean checkout, use the published source revision
+`d5ca8362a37bc9ebe276e1103454549e84a2e475` from
+[background oracle PR #27](https://github.com/mgrady3/PLEASE/pull/27).
+From a clone of this repository, fetch that PR and create a detached worktree:
+
+```sh
+git fetch origin refs/pull/27/head
+git worktree add --detach /tmp/please-phase1-reproduce d5ca8362a37bc9ebe276e1103454549e84a2e475
+cd /tmp/please-phase1-reproduce
+uv sync --locked
+uv run --locked python -m pytest tests/characterization tests/scientific tests/gui tests/runtime please/io/tests please/model/tests scripts/tests -q -ra
+```
+
+Use an unused worktree path and the documented native Qt prerequisites. This
+published revision already contains all runtime, test and script changes;
+the unpublished disposable integration ancestors are not needed. On 2026-12-02,
+`git diff --exit-code d5ca836 ba42e6b -- source please tests scripts` and the
+same comparison for `pyproject.toml uv.lock tox.ini` both exited 0. Therefore
+the published source, selected tests and locked environment match the recorded
+run at `ba42e6b`; the preserved log still identifies the actual executed
+revision. This source-equivalence check did not rerun the suite.
+
+For the combined documentation view, optionally merge published contract
+revision `25e7765aa6083c7ab0048893279311e5b8ddb5ab` from
+[contract PR #21](https://github.com/mgrady3/PLEASE/pull/21) into that disposable
+worktree. It is not required to run the tests. These documentation-only
+acceptance/ledger additions do not alter the tested scientific/runtime source.
 
 The independent completion auditor reviewed every numbered plan step, case-table
 row and completion gate, then verified both gap additions and the corrected
