@@ -49,6 +49,11 @@ turn into an expected assertion failure. An unexpected pass fails the suite.
 Fixture definitions and provenance remain in [fixtures.md](fixtures.md).
 Only test temporary directories receive raw/image files, YAML, and writer output.
 
+The subsequent [all-zero encoded image checks](zero-image-checks.md) cover
+declared uint16 PNG/TIFF values and dtype through both actual readers,
+with exact nodes and separate PHY-001/IO-004 reproductions. Their counts
+are recorded separately from the historical results above.
+
 ## Reproduced contract mismatches
 
 Every node below is under `tests/scientific/`. Intended values come from literal
