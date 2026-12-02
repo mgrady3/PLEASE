@@ -89,7 +89,8 @@ baseline environment.
 
 CI now uses Python 3.15.2, uv, the locked default environment, the verified
 24-test selection, and package build. It runs for PRs into the integration branch
-and Phase 1 topic branches. Package reader checks and new characterization suites
+and all `codex/` topic branches, while retaining the existing `master` push/PR
+checks for eventual integration. Package reader checks and new characterization suites
 must be added as their separate portable-fixture changes land; this bounded job
 does not claim complete regression coverage. Ruff/ty are available but are not
 yet repository-wide gates. The wheel still contains the existing partial

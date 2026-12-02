@@ -2,9 +2,9 @@ name: Python package
 
 on:
   push:
-    branches: [ codex/modernize-python ]
+    branches: [ master, codex/modernize-python ]
   pull_request:
-    branches: [ codex/modernize-python, 'codex/phase1-*' ]
+    branches: [ master, 'codex/**' ]
 
 permissions:
   contents: read
