@@ -93,11 +93,38 @@ Derive dtype from declared encoding, never from observed maximum pixel value.
 
 Lossless unsigned grayscale 8/16-bit TIFF and PNG retain every pixel value.
 JPEG is a supported lossy 8-bit input; its expected values are the decoded values,
-not pre-encoding pixels. Preserve the historical 8-bit color-to-grayscale behavior
-for RGB inputs using Pillow's `convert('L')` conversion; document it and test
-known colors separately from high-depth grayscale. Reject unsupported signed,
-floating, multichannel high-depth and multi-frame container modes explicitly until
-a separate precision contract is reviewed. Do not silently downcast them.
+not pre-encoding pixels. Preserve these existing Pillow `convert('L')` behaviors
+for decoded 8-bit color/bilevel modes. Alpha is discarded, never composited over
+an invented background; fully transparent stored pixels still contribute their
+stored intensity. Palette indices are color references, not detector intensities.
+
+| Decoded mode | Compatibility rule | Independent tiny input → expected grayscale values |
+| --- | --- | --- |
+| `L` | Preserve unsigned 8-bit grayscale | `[0,17,255]` → `[0,17,255]` |
+| `1` | Preserve bilevel conversion to 0/255 | `[0,1]` → `[0,255]` |
+| `RGB` | Preserve Pillow luminance conversion (rounded `0.299R+0.587G+0.114B`) | Red, green, blue primaries → `[76,150,29]` |
+| `P` | Expand palette colors, then luminance; ignore palette transparency | RGB-primary palette, indices `[0,1,2,0]`, transparent index 0 → `[76,150,29,76]` |
+| `RGBA` | Discard alpha, then apply the RGB rule | `(255,0,0,0)`, `(255,0,0,255)`, `(0,0,255,128)` → `[76,76,29]` |
+| `LA` | Retain L and discard alpha | `(17,0)`, `(17,255)`, `(240,128)` → `[17,17,240]` |
+| `CMYK` | Preserve Pillow's decoded CMYK-to-luminance conversion for accepted TIFF/JPEG; no new color-management transform | White `(0,0,0,0)`, black `(0,0,0,255)`, red `(0,255,255,0)`, cyan `(255,0,0,0)` → `[255,0,76,179]` |
+
+The color/bilevel examples were executed on 2026-12-02 with isolated Python
+3.15.2 and Pillow 13.0.0: create `Image.new(mode,(N,1))`, assign the listed
+values with `putdata`, call `convert('L')`, and compare every pixel to the literal
+expected list. For P, set the first three palette entries to RGB primaries and
+`image.info['transparency']=0`. All listed conversion expectations passed; they
+are hand-derived primary-color/alpha-discard examples, not an oracle obtained by
+comparing the two readers. This checks Pillow conversion only, not encoded-file
+or GUI acceptance. Phase 3 adds container round-trips and reader regressions.
+
+Native unsigned 16-bit grayscale is identified from source encoding, even when a
+decoder represents it using mode `I`; never infer signedness or bit depth from
+maximum pixel value alone. Reject signed/floating encodings, multichannel
+high-depth data and multi-frame containers until a separate precision contract
+is reviewed. Other decoded modes, including `PA`, `YCbCr`, `HSV` and `LAB`, are
+deferred and must produce an explicit unsupported-mode error rather than an
+unreviewed conversion. These exclusions narrow incidental legacy decoder
+acceptance and must be disclosed with the Phase 3 reader change.
 
 For headerless raw data with known metadata require exact payload bytes
 `height*width*(bits/8)`. Where an independently known header length exists, require
