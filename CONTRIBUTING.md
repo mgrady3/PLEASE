@@ -125,14 +125,18 @@ uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
 uv run --locked python -m pytest please/io/tests please/model/tests -q
 ```
 
-No display or Qt binding is required for this selection. The reproduced 16-bit
-image defect has two strict expected failures; a pass is a reason to review the
-defect and remove its marker. Tests create data and relocated YAML under pytest
+No display is required for this selection. Legacy crop/smoothing and text-worker
+checks import PyQt6 from the current-runtime setup. Package reader/model and
+directed-line checks need no Qt binding. Strict expected failures identify
+reproduced defects; an unexpected pass requires review. Tests create data and relocated YAML under pytest
 temporary directories, never by rewriting tracked `TestData` configurations.
 These commands do not claim GUI acceptance or establish Phase 2's CI policy.
 The [fixture record](docs/modernization/fixtures.md#running-the-checks) records
 current-dependency execution and a relocated-checkout check. Use the current
 runtime setup rather than superseded historical dependencies.
+
+The [numerical evidence](docs/modernization/numerical-checks.md) records
+independent expected answers and executed line/crop/smoothing/export defects.
 
 ### Communication
 The most important process of contributing to the PLEASE software package is maintaining communication. The github Issue tracker will be the primary method for discussion, however, I welcome communication via email as needed. Maintaining a constant channel of communication about current issues is important to the future development of this software.
