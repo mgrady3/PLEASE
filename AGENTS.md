@@ -122,3 +122,10 @@ scientific assertions are strict expected failures for reproduced defect
 not part of these commands. See [fixtures.md](docs/modernization/fixtures.md#running-the-checks)
 for current-runtime and relocated-checkout evidence. Do not recreate the
 superseded historical environment for continued implementation.
+
+The directed-line checks run without Qt from the root:
+`python -m pytest tests/scientific/test_lines.py -q -ra` (NumPy and pytest
+required). They report two strict expected failures for `PHY-003`.
+The added crop/smoothing/text-worker checks await the Qt6 source prerequisite;
+the combined suite command above is pending verification with that change.
+See [numerical evidence](docs/modernization/numerical-checks.md).

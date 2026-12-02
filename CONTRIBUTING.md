@@ -134,5 +134,12 @@ The [fixture record](docs/modernization/fixtures.md#running-the-checks) records
 current-dependency execution and a relocated-checkout check. Use the current
 runtime setup rather than superseded historical dependencies.
 
+Directed-line checks need only NumPy and pytest:
+`python -m pytest tests/scientific/test_lines.py -q -ra` from the root.
+Two strict expected failures reproduce reversed horizontal/vertical lines.
+Crop, smoothing and text-worker checks are prepared for the separate Qt6
+source prerequisite; the combined suite awaits verification with that change.
+See the [numerical evidence](docs/modernization/numerical-checks.md).
+
 ### Communication
 The most important process of contributing to the PLEASE software package is maintaining communication. The github Issue tracker will be the primary method for discussion, however, I welcome communication via email as needed. Maintaining a constant channel of communication about current issues is important to the future development of this software.
