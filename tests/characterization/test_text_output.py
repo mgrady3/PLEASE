@@ -28,7 +28,32 @@ def test_worker_preserves_float64_precision(tmp_path, text_worker):
     assert [[float(value) for value in row] for row in rows] == list(map(list, zip(axis, intensity)))
 
 
-@pytest.mark.parametrize("axis,intensity", [([0], [1, 2]), ([0, 1], [1]), ([], [])])
+@pytest.mark.parametrize(
+    "axis,intensity",
+    [
+        pytest.param(
+            [0], [1, 2], id="extra-intensity",
+            marks=pytest.mark.xfail(
+                strict=True, raises=pytest.fail.Exception,
+                reason="IO-003: extra intensity values are silently discarded",
+            ),
+        ),
+        pytest.param(
+            [0, 1], [1], id="missing-intensity",
+            marks=pytest.mark.xfail(
+                strict=True, raises=IndexError,
+                reason="IO-003: missing intensity raises IndexError after writing a partial file",
+            ),
+        ),
+        pytest.param(
+            [], [], id="empty-curve",
+            marks=pytest.mark.xfail(
+                strict=True, raises=pytest.fail.Exception,
+                reason="IO-003: an empty curve writes a header-only file",
+            ),
+        ),
+    ],
+)
 def test_worker_rejects_unequal_or_empty_curves(tmp_path, text_worker, axis, intensity):
     with pytest.raises(ValueError):
         text_worker(name=str(tmp_path / "invalid.txt"), elist=axis, ilist=intensity).output_to_Text()

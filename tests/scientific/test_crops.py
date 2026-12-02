@@ -30,11 +30,17 @@ def test_full_frame_crop_includes_every_pixel(legacy_functions):
     np.testing.assert_array_equal(crop.sum(axis=(0, 1)), [138, 1338, 2538, 3738])
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="PHY-010: single-pixel rectangle corners return None")
 @pytest.mark.parametrize("point", [(0, 0), (2, 1)])
 def test_single_pixel_rectangle_is_valid(legacy_functions, point):
     assert legacy_functions.getRectCorners(point, point) == (point, point)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=pytest.fail.Exception,
+    reason="PHY-010: crop bounds silently wrap or clip instead of being rejected",
+)
 @pytest.mark.parametrize(
     "corners",
     [[(-1, 0), (1, 2)], [(0, -1), (1, 2)], [(0, 0), (3, 2)], [(0, 0), (1, 4)]],

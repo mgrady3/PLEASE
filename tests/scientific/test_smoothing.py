@@ -52,6 +52,11 @@ def test_valid_smoothing_keeps_input_length(legacy_functions, length):
     assert len(legacy_functions.smooth(np.arange(6), length, "flat")) == 6
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=pytest.fail.Exception,
+    reason="PHY-009: invalid smoothing parameters do not raise a validation error",
+)
 @pytest.mark.parametrize(
     "curve,length,window",
     [

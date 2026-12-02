@@ -116,16 +116,12 @@ uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
 uv run --locked python -m pytest please/io/tests please/model/tests -q
 ```
 
-These reader/model checks need no Qt binding or display. The 16-bit PNG and TIFF
-scientific assertions are strict expected failures for reproduced defect
-`PHY-001`; an unexpected pass must be reviewed. Full legacy GUI collection is
-not part of these commands. See [fixtures.md](docs/modernization/fixtures.md#running-the-checks)
-for current-runtime and relocated-checkout evidence. Do not recreate the
-superseded historical environment for continued implementation.
-
-The directed-line checks run without Qt from the root:
-`python -m pytest tests/scientific/test_lines.py -q -ra` (NumPy and pytest
-required). They report two strict expected failures for `PHY-003`.
-The added crop/smoothing/text-worker checks await the Qt6 source prerequisite;
-the combined suite command above is pending verification with that change.
-See [numerical evidence](docs/modernization/numerical-checks.md).
+These checks need no display. The combined suite imports PyQt6 for the legacy
+crop/smoothing helpers and text worker; current-runtime setup supplies it.
+The package reader/model selection and `tests/scientific/test_lines.py` need no
+Qt binding. Strict expected failures identify reproduced defects; an unexpected
+pass requires review. Full GUI event collection is separate.
+See [fixtures.md](docs/modernization/fixtures.md#running-the-checks) and
+[numerical evidence](docs/modernization/numerical-checks.md) for actual counts,
+defect reasons and current-runtime verification. Do not recreate the superseded
+historical environment for continued implementation.
