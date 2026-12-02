@@ -101,3 +101,20 @@ is claimed at this dependency-only boundary. The separate PyQt6 source branch
 must record startup and workflow evidence in `docs/modernization/baseline.md`.
 This dependency update is required by the owner's direction; scientific
 corrections still need the Phase 1 contract and separate Phase 3 review.
+
+## CI action-reference verification
+
+The first published dependency PR run stopped before setup because the
+`astral-sh/setup-uv@v10` major-version alias does not exist. On 2026-12-02,
+`gh api repos/astral-sh/setup-uv/git/ref/tags/v10` returned HTTP 404. The workflow
+now pins the verified `v10.4.1` commit
+`2a39bcff78b189a5800d31cfcf0205c7a3e8381e`; its `action.yml` declares both
+`version` and `enable-cache`, so the current uv 0.13.12 pin is unchanged.
+
+The other references were also checked through GitHub's refs API:
+`actions/checkout@v7` resolves to
+`3d3c42e5aac5ba805825da76410c181273ba90b1`, and
+`actions/setup-python@v7` resolves to
+`6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`. The latter's manifest declares the
+used `python-version-file` input. All three manifests use Node 24. This is
+reference/input validation, not a substitute for a successful hosted CI rerun.
