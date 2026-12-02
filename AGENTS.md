@@ -10,6 +10,26 @@
   phase plans until they are available, and replace obsolete instructions as work lands.
 
 
+## Current modernization environment
+
+From the repository root, use Python 3.15.2 and uv 0.13.12:
+
+- Install the locked runtime and development tools: `uv sync --locked`.
+- Run the verified model and commit-hook checks:
+  `uv run --locked python -m pytest please/model/tests scripts/tests`.
+- Build the existing package: `uv build --no-sources`.
+- Optional notebook dependencies: `uv sync --locked --group notebooks`.
+
+Use `--python /absolute/path/to/python3.15` when Python is not discoverable.
+Current uv can provision the pinned Python automatically; see
+[runtime evidence](docs/modernization/runtime.md) for isolated setup and exact
+execution results. No global Python installation is changed.
+The commands above require no display. At this dependency-only boundary the
+launcher still imports PyQt5 and fails; its separate PyQt6 migration is pending.
+Reader tests still fail collection on their obsolete `pkg_resources` import;
+portable-fixture work owns that repair. Ruff and ty are installed, but their
+repository-wide enforcement remains a Phase 2 task.
+
 ## Code Organization
 
 - Break up code into sub-packages to enforce organization and discoverability, e.g.

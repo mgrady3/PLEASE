@@ -1,27 +1,38 @@
-[tool.poetry]
+[project]
 name = "please"
 version = "2.0.0"
-description = "PLEASE: the Python Low-energy Electron Analysis SuitE - enabling rapid analysis and visualization of LEEM and LEED data."
-authors = ["Maxwell Grady"]
-license = "GPL-3.0"
-
-[tool.poetry.dependencies]
-python = ">=3.7,<3.10"
-numpy = "^1.20.3"
-scipy = "^1.6.3"
-Pillow = "^8.2.0"
-PyQt6 = "^6.1.0"
-PyYAML = "^5.4.1"
-pyqtgraph = "^0.12.1"
-pendulum = "^2.1.2"
-traits = "^6.2.0"
-
-[tool.poetry.dev-dependencies]
-ipython = "^7.23.1"
-jupyter = "^1.0.0"
-notebook = "^6.3.0"
-isort = "^5.8.0"
+description = "PLEASE: the Python Low-energy Electron Analysis SuitE"
+authors = [{ name = "Maxwell Grady" }]
+license = "GPL-3.0-only"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "numpy>=2.5.5",
+    "pendulum>=3.3.0",
+    "pillow>=13.0.0",
+    "pyqt6>=6.12.1",
+    "pyqtgraph>=0.14.0",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "traits>=7.3.0",
+]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "please"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+]
+notebooks = [
+    "ipython>=9.19.1",
+    "jupyter>=1.1.1",
+    "notebook>=7.6.5",
+]

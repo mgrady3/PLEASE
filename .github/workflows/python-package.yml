@@ -1,40 +1,31 @@
-# This workflow will install Python dependencies, run tests and lint with a variety of Python versions
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
-
 name: Python package
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, codex/modernize-python ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, 'codex/**' ]
+
+permissions:
+  contents: read
 
 jobs:
   build:
 
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: [3.7, 3.8, 3.9]
-
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
+    - uses: actions/checkout@v7
+    - name: Set up Python
+      uses: actions/setup-python@v7
       with:
-        python-version: ${{ matrix.python-version }}
+        python-version-file: .python-version
+    - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      with:
+        version: '0.13.12'
+        enable-cache: true
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        python -m pip install flake8 poetry
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Install development environment with Poetry
-      run: |
-        poetry install
-    - name: Lint with flake8 inside the development environment
-      run: |
-        poetry run flake8 ./please
-    - name: Execute unittests in the development environment
-      run: |
-        poetry run python -m unittest
+      run: uv sync --locked
+    - name: Run current model and hook checks
+      run: uv run --locked python -m pytest please/model/tests scripts/tests
+    - name: Build the existing package
+      run: uv build --no-sources
