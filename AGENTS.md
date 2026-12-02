@@ -32,9 +32,9 @@ native Qt libraries. Start the desktop
 from the repository root with `uv run --locked python source/main.py`; it requires
 a working display. For bounded headless startup checks, set
 `QT_QPA_PLATFORM=offscreen` and use a timeout; a timeout is not shutdown acceptance.
-Reader tests still fail collection on their obsolete `pkg_resources` import;
-portable-fixture work owns that repair. Ruff and ty are installed, but their
-repository-wide enforcement remains a Phase 2 task.
+Reader tests use portable resource lookup and pass; see Characterization checks
+below for the verified selections and reproduced scientific failures. Ruff and
+ty are installed, but their repository-wide enforcement remains a Phase 2 task.
 
 ## Code Organization
 
@@ -106,3 +106,19 @@ Lengths count Unicode code points, including spaces/tabs; LF/CRLF terminators do
 not count. The first nonblank line is the title. The hook enforces line lengths
 and rejects an empty message; the remaining commit conventions still require review.
 See [contributor instructions](CONTRIBUTING.md#commit-message-hook) for setup details.
+
+## Characterization checks
+
+From the repository root, after the current-runtime setup (`uv sync --locked`):
+
+```sh
+uv run --locked python -m pytest tests/characterization tests/scientific -q -ra
+uv run --locked python -m pytest please/io/tests please/model/tests -q
+```
+
+These reader/model checks need no Qt binding or display. The 16-bit PNG and TIFF
+scientific assertions are strict expected failures for reproduced defect
+`PHY-001`; an unexpected pass must be reviewed. Full legacy GUI collection is
+not part of these commands. See [fixtures.md](docs/modernization/fixtures.md#running-the-checks)
+for current-runtime and relocated-checkout evidence. Do not recreate the
+superseded historical environment for continued implementation.

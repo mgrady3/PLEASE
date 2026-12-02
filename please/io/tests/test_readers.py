@@ -1,7 +1,6 @@
 """ Unittests for image I/O """
 
-import os
-import pkg_resources
+from pathlib import Path
 from unittest import TestCase
 
 import numpy as np
@@ -13,14 +12,9 @@ class TestImageFileIO(TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw_data_file = pkg_resources.resource_filename(
-            'please.io.tests',
-            os.path.join('data', '20141023_01_100.dat')
-        )
-        cls.img_file = pkg_resources.resource_filename(
-            'please.io.tests',
-            os.path.join('data', '20141023_01_100.png')
-        )
+        data_directory = Path(__file__).parent / 'data'
+        cls.raw_data_file = data_directory / '20141023_01_100.dat'
+        cls.img_file = data_directory / '20141023_01_100.png'
 
     def test__get_dtype_string(self):
         # Given
