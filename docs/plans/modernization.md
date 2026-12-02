@@ -121,7 +121,7 @@ Maintain versioned fixture descriptions, provenance, and independently checked e
 
 | Decision or risk | Resolution point |
 | --- | --- |
-| Corrected scientific behavior versus reproducing historical results | Phase 1. Recommendation: corrected defaults with documented changes; any compatibility mode requires a concrete use case. This policy is not yet confirmed. |
+| Corrected scientific behavior versus reproducing historical results | Owner approved corrected defaults with before/after release notes on 2026-12-02; see the scientific contract. Any compatibility mode requires a concrete use case. Phase 1 implements no scientific corrections. |
 | Qt binding and latest-Python dependency support | Phase 2 compatibility evaluation; replace blockers rather than silently weakening the target. |
 | Representative data, tolerances, hardware, and performance budgets | Establish during baseline work; measure before setting release thresholds. |
 | Minimum OS versions and installer choices | Resolve before distribution work; test Python installation and packaged distributions on each claimed target. |

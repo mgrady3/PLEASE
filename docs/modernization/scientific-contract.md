@@ -38,9 +38,10 @@ array coordinates from zero through `size-1` are included. Selection rounding
 does not use nearest-even rounding. All selection modes use the same inverse
 display transform; presentation changes must preserve the selected array pixel.
 
-**Pending:** Phase 4 verifies pixel-center placement, scene-to-image transforms
-and click/hover agreement in a real Qt view. Source inspection cannot accept those
-desktop checks. No physical pixel size or orientation metadata is invented.
+**Evidence:** Offscreen real-Qt tests verify the asymmetric point, fixed-frame
+line and scene-to-image mapping at selected coordinates; see the defect ledger.
+Phase 4 still verifies physical pointer behavior, pixel boundaries and display
+transform variants. Those broader desktop checks remain pending. No physical pixel size or orientation metadata is invented.
 
 ## SC-FRAMES: filenames and axes
 
@@ -286,7 +287,7 @@ These are hand-derived answers, not outputs copied from production code:
 | uint16 `[[0,1,255],[256,4096,65535]]` through lossless raw/TIFF/PNG | Every original value retained; an all-zero uint16 image stays uint16 | Exact pixel values, declared bit depth and shape |
 | `D[r,c,k]=100*k+10*r+c`, shape `(3,4,4)`, point `(2,3)` | `[23,123,223,323]` | Exact values and order |
 | Inclusive rows 0–1, columns 1–2 of D | Sums `[26,426,826,1226]`; means `[6.5,106.5,206.5,306.5]` | Exact sums; float rule below for means |
-| Radius-one 3×3 ones | Sum 9, mean 1; historical denominator 4 predicts 2.25 | Prediction remains static until callable reproduction |
+| Radius-one 3×3 ones | Sum 9, mean 1; historical denominator 4 predicts 2.25 | Reproduced by real Qt6 extraction and export; see PHY-002 ledger |
 | `(3,1)` → `(0,1)` | `[(3,1),(2,1),(1,1),(0,1)]` | Exact indices/order |
 | Four frames, min −0.1 and step 0.1; time step 0.25 | `[-0.1,0,0.1,0.2]`; `[0,0.25,0.5,0.75]` | Axes: `rtol=0`, `atol=1e-12` in eV or seconds |
 | Normalize `[2,4,1]`; normalize zeros | `[0.5,1,0.25]`; zeros | Float rule below and all finite |
@@ -310,3 +311,13 @@ The contract and compatibility policy require independent review before any
 output-changing PR. Runtime evidence, test counts and reviewer disposition are
 recorded by the implementing branches; this document alone does not claim that
 the Phase 1 completion gate or later scientific corrections have passed.
+
+## Phase 1 evidence boundary
+
+The [reconciled ledger](known-defects.md) links exact executed nodes and recorded
+expected/observed values for reader, configuration, numerical, real-Qt and file
+export checks. It supersedes earlier static-only status for those reproductions.
+The [acceptance mapping](phase-1-acceptance.md) separates available evidence from
+final integration/review gates. No scientific correction is implemented here.
+The current-dependency/PyQt6 baseline follows the owner's explicit instruction;
+PyQt5 must not be reintroduced to reconstruct the historical environment.

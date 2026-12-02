@@ -1,6 +1,12 @@
 # Phase 1: Establish behavior and scientific expectations
 
-Status: implementation plan; no phase acceptance has been claimed. Updated: 2026-12-02.
+Status: implementation evidence assembled; final integration and reviews pending. Updated: 2026-12-02.
+
+See the [requirement acceptance mapping](../../modernization/phase-1-acceptance.md)
+for executed evidence and remaining gates. The owner approved corrected scientific
+defaults with explained before/after release notes and required current dependencies
+without PyQt5. The current Qt6 baseline supersedes the historical-runtime attempt;
+scientific algorithm corrections remain outside Phase 1.
 
 Parent: [PLEASE modernization plan](../modernization.md). Next: [Phase 2](phase-2-runtime-and-tooling.md). Scientific implementation: [Phase 3](phase-3-typed-scientific-modules.md).
 
@@ -92,7 +98,7 @@ Write `docs/modernization/scientific-contract.md`, reviewed before any output-ch
 - **Time series:** define zero origin, units in seconds, legacy omitted-key defaults, and which actions support time axes. A corrected existing time workflow must use the same axis in plot and export.
 - **Text output:** define header/units, row count, precision/tolerance, filenames, background order, and transformed-versus-raw values. Record any downstream compatibility impact of changing the historical `E` header for time data.
 
-Recommended policy: corrected scientific defaults with explicit before/after release notes and reproducible fixtures. This recommendation remains a decision to record, not prior approval. A historical compatibility mode requires a concrete user need and bounded tests; do not build one speculatively. Unknown behavior may be deferred only with an owner/phase and an explicit effect on release claims.
+Owner-approved policy (2026-12-02): corrected scientific defaults with explicit before/after release notes and reproducible fixtures. The scientific contract records this decision; individual implementations still require review. A historical compatibility mode requires a concrete user need and bounded tests; do not build one speculatively. Unknown behavior may be deferred only with an owner/phase and an explicit effect on release claims.
 
 ### 5. Introduce independent characterization and defect tests
 
