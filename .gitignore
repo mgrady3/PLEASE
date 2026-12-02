@@ -17,6 +17,9 @@ datapath.txt
 # Python Interpreter Generated Files #
 ######################################
 *.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
 
 # IDE files #
 #############

@@ -1,4 +1,8 @@
 # PLEASE
+
+> Modernization branch: use the [current runtime setup](docs/modernization/runtime.md).
+> The historical Conda/PyQt5 instructions below do not apply to modernization branches.
+
 PLEASE: The Python Low-energy Electron Analysis SuitE - Enabling rapid analysis and visualization of LEEM and LEED Data.
 
 ### Author: Maxwell Grady
