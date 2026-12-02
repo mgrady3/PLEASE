@@ -138,5 +138,12 @@ runtime setup rather than superseded historical dependencies.
 The [numerical evidence](docs/modernization/numerical-checks.md) records
 independent expected answers and executed line/crop/smoothing/export defects.
 
+For real Qt6 widget/plot characterization, run
+`uv run --locked python -m pytest tests/gui -q -ra` from the repository root
+after current-runtime setup. Fixtures select the offscreen platform; no display
+server is needed. This selection records strict expected failures rather than
+changing calculations. The [GUI evidence](docs/modernization/gui-characterization.md)
+lists executed cases and separates them from full desktop/platform acceptance.
+
 ### Communication
 The most important process of contributing to the PLEASE software package is maintaining communication. The github Issue tracker will be the primary method for discussion, however, I welcome communication via email as needed. Maintaining a constant channel of communication about current issues is important to the future development of this software.

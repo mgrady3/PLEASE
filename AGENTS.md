@@ -125,3 +125,13 @@ See [fixtures.md](docs/modernization/fixtures.md#running-the-checks) and
 [numerical evidence](docs/modernization/numerical-checks.md) for actual counts,
 defect reasons and current-runtime verification. Do not recreate the superseded
 historical environment for continued implementation.
+
+## Offscreen GUI characterization
+
+After current-runtime setup, run from the repository root:
+`uv run --locked python -m pytest tests/gui -q -ra`.
+The fixtures choose Qt's offscreen platform and exercise real PyQt6/pyqtgraph
+widgets without a display server. Strict expected failures record scientific
+and desktop defects; unexpected passes require review. See the
+[GUI evidence](docs/modernization/gui-characterization.md) for exact scope,
+counts, independent expectations and limitations.
