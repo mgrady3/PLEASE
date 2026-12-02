@@ -36,6 +36,16 @@ Reader tests use portable resource lookup and pass; see Characterization checks
 below for the verified selections and reproduced scientific failures. Ruff and
 ty are installed, but their repository-wide enforcement remains a Phase 2 task.
 
+## Current baseline evidence probe
+
+From the repository root after `uv sync --locked`, run
+`QT_QPA_PLATFORM=offscreen uv run --locked python scripts/record_baseline.py /tmp/please-baseline-new`.
+Use a new or empty output directory. The probe reuses repository fixtures through
+temporary copies and records four-frame LEEM/LEED loading, extraction, export,
+screenshots, and window close without a display. See the
+[baseline report](docs/modernization/baseline.md) for observed scientific defects,
+timing limits, exact environment, and full-dataset follow-ups.
+
 ## Code Organization
 
 - Break up code into sub-packages to enforce organization and discoverability, e.g.
