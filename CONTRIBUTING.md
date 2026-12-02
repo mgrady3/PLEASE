@@ -27,8 +27,9 @@ before running the unchanged runtime checks.
 Launch the PyQt6 desktop from the repository root with
 `uv run --locked python source/main.py` on a machine with a working display.
 The runtime tests exercise a real Qt window offscreen and close it explicitly.
-Reader tests still await removal of `pkg_resources` in the
-portable-fixture change. Ruff and ty configuration is deferred to Phase 2.
+Reader tests use portable resource lookup; their verified commands appear in
+the characterization section below. Ruff and ty configuration is deferred to
+Phase 2.
 The build still packages the existing partial `please` library, not an installed
 desktop entry point; packaging the complete application remains Phase 2 work.
 

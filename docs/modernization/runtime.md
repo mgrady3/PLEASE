@@ -3,6 +3,9 @@
 This report preserves the dependency-only checkpoint below. The subsequent
 `codex/phase1-pyqt6-runtime` change resolves its launcher import blocker and adds
 the current-runtime checks described at the end of this file.
+The portable-fixture change also resolves the recorded reader-test collection
+failure; [fixture evidence](fixtures.md#running-the-checks) records the passing
+reader selection. The dependency-only results below remain historical evidence.
 
 Recorded 2026-12-02 against application source
 `7c385ca53a1b7b1caac6b6c53aeff1ebd75eb0f5`, on the new

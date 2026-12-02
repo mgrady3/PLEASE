@@ -32,9 +32,9 @@ native Qt libraries. Start the desktop
 from the repository root with `uv run --locked python source/main.py`; it requires
 a working display. For bounded headless startup checks, set
 `QT_QPA_PLATFORM=offscreen` and use a timeout; a timeout is not shutdown acceptance.
-Reader tests still fail collection on their obsolete `pkg_resources` import;
-portable-fixture work owns that repair. Ruff and ty are installed, but their
-repository-wide enforcement remains a Phase 2 task.
+Reader tests use portable resource lookup and pass; see Characterization checks
+below for the verified selections and reproduced scientific failures. Ruff and
+ty are installed, but their repository-wide enforcement remains a Phase 2 task.
 
 ## Code Organization
 
