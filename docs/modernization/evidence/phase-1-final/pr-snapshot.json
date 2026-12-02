@@ -1,0 +1,98 @@
+[
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-numerical-characterization",
+    "number": 26,
+    "state": "OPEN",
+    "title": "DEV: Integrate numerical characterization",
+    "url": "https://github.com/mgrady3/PLEASE/pull/26"
+  },
+  {
+    "baseRefName": "codex/phase1-baseline-current",
+    "headRefName": "codex/phase1-zero-image-coverage",
+    "number": 25,
+    "state": "OPEN",
+    "title": "DEV: Characterize zero uint16 images",
+    "url": "https://github.com/mgrady3/PLEASE/pull/25"
+  },
+  {
+    "baseRefName": "codex/phase1-reader-config-characterization",
+    "headRefName": "codex/phase1-baseline-current",
+    "number": 24,
+    "state": "OPEN",
+    "title": "DOC: Record current scientific baseline",
+    "url": "https://github.com/mgrady3/PLEASE/pull/24"
+  },
+  {
+    "baseRefName": "codex/phase1-export-characterization",
+    "headRefName": "codex/phase1-reader-config-characterization",
+    "number": 23,
+    "state": "OPEN",
+    "title": "DEV: Characterize legacy readers and config",
+    "url": "https://github.com/mgrady3/PLEASE/pull/23"
+  },
+  {
+    "baseRefName": "codex/phase1-gui-characterization",
+    "headRefName": "codex/phase1-export-characterization",
+    "number": 22,
+    "state": "OPEN",
+    "title": "DEV: Characterize exports and backgrounds",
+    "url": "https://github.com/mgrady3/PLEASE/pull/22"
+  },
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-scientific-contract",
+    "number": 21,
+    "state": "OPEN",
+    "title": "DOC: Define scientific compatibility contracts",
+    "url": "https://github.com/mgrady3/PLEASE/pull/21"
+  },
+  {
+    "baseRefName": "codex/phase1-numerical-characterization",
+    "headRefName": "codex/phase1-gui-characterization",
+    "number": 20,
+    "state": "MERGED",
+    "title": "DEV: Characterize Viewer scientific behavior",
+    "url": "https://github.com/mgrady3/PLEASE/pull/20"
+  },
+  {
+    "baseRefName": "codex/phase1-fixtures",
+    "headRefName": "codex/phase1-numerical-characterization",
+    "number": 19,
+    "state": "MERGED",
+    "title": "DEV: Characterize numerical helpers",
+    "url": "https://github.com/mgrady3/PLEASE/pull/19"
+  },
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-fixtures",
+    "number": 18,
+    "state": "MERGED",
+    "title": "DEV: Add portable reader characterization",
+    "url": "https://github.com/mgrady3/PLEASE/pull/18"
+  },
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-pyqt6-runtime",
+    "number": 17,
+    "state": "MERGED",
+    "title": "MAINT: Run the desktop with current libraries",
+    "url": "https://github.com/mgrady3/PLEASE/pull/17"
+  },
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-current-runtime",
+    "number": 16,
+    "state": "MERGED",
+    "title": "DEV: Update the locked Python runtime",
+    "url": "https://github.com/mgrady3/PLEASE/pull/16"
+  },
+  {
+    "baseRefName": "codex/modernize-python",
+    "headRefName": "codex/phase1-workflow-inventory",
+    "number": 15,
+    "state": "MERGED",
+    "title": "DOC: Inventory supported analysis workflows",
+    "url": "https://github.com/mgrady3/PLEASE/pull/15"
+  }
+]

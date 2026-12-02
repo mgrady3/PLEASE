@@ -1,0 +1,108 @@
+.......................................................................x [ 26%]
+xxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxx............xx.............. [ 53%]
+....xxxxxx....xxxx..xxxx.xxxxxx..xxxxxxxxxxxxxxxxxxxx..x.x.x.x.x.xx...xx [ 79%]
+xx.......xxx...........................................  [100%]
+=============================== warnings summary ===============================
+tests/characterization/test_legacy_readers.py: 16 warnings
+tests/scientific/test_legacy_image_contract.py: 6 warnings
+tests/scientific/test_zero_image_precision.py: 4 warnings
+  /tmp/please-stack-combined/source/LEEMFUNCTIONS.py:299: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pixels = list(im.getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+XFAIL tests/characterization/test_text_output.py::test_worker_rejects_unequal_or_empty_curves[extra-intensity] - IO-003: extra intensity values are silently discarded
+XFAIL tests/characterization/test_text_output.py::test_worker_rejects_unequal_or_empty_curves[missing-intensity] - IO-003: missing intensity raises IndexError after writing a partial file
+XFAIL tests/characterization/test_text_output.py::test_worker_rejects_unequal_or_empty_curves[empty-curve] - IO-003: an empty curve writes a header-only file
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Time Series-false] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Time Series-1] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Time Step-0] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Time Step-quarter] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Type-UNKNOWN] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Data Type-Unknown] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-File Format-.unknown] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Bit Size-12] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[None-Byte Order-M] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Image Parameters-Height-0] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Image Parameters-Width--1] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Image Parameters-Width-four] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Image Parameters-Height-True] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Energy Parameters-Step-0] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Energy Parameters-Step--0.1] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_configuration_rejects_invalid_settings[Energy Parameters-Min-nan] - CFG-002: configuration values are not validated
+XFAIL tests/scientific/test_config_contract.py::test_image_configuration_loads_without_raw_only_settings - CFG-002: missing image Bit Size prevents dimension loading
+XFAIL tests/scientific/test_config_contract.py::test_invalid_reload_does_not_partially_replace_settings - CFG-002: invalid reload partially replaces prior settings
+XFAIL tests/scientific/test_config_contract.py::test_time_configuration_does_not_require_an_energy_range - CFG-002: time configurations still require energy settings
+XFAIL tests/scientific/test_config_contract.py::test_configuration_writer_escapes_quoted_paths - CFG-002: writer does not escape quotes in paths
+XFAIL tests/scientific/test_crops.py::test_single_pixel_rectangle_is_valid[point0] - PHY-010: single-pixel rectangle corners return None
+XFAIL tests/scientific/test_crops.py::test_single_pixel_rectangle_is_valid[point1] - PHY-010: single-pixel rectangle corners return None
+XFAIL tests/scientific/test_crops.py::test_crop_rejects_out_of_frame_bounds[negative-row] - PHY-010: crop bounds silently wrap or clip instead of being rejected
+XFAIL tests/scientific/test_crops.py::test_crop_rejects_out_of_frame_bounds[negative-column] - PHY-010: crop bounds silently wrap or clip instead of being rejected
+XFAIL tests/scientific/test_crops.py::test_crop_rejects_out_of_frame_bounds[past-last-row] - PHY-010: crop bounds silently wrap or clip instead of being rejected
+XFAIL tests/scientific/test_crops.py::test_crop_rejects_out_of_frame_bounds[past-last-column] - PHY-010: crop bounds silently wrap or clip instead of being rejected
+XFAIL tests/scientific/test_image_precision.py::test_package_image_reader_preserves_sixteen_bit_pixels[.png] - PHY-001: convert('L') clips 16-bit intensities to 255
+XFAIL tests/scientific/test_image_precision.py::test_package_image_reader_preserves_sixteen_bit_pixels[.tiff] - PHY-001: convert('L') clips 16-bit intensities to 255
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_image_reader_preserves_sixteen_bit_pixels[.png] - PHY-001: legacy convert('L') clips 16-bit pixels to 255
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_image_reader_preserves_sixteen_bit_pixels[.tif] - PHY-001: legacy convert('L') clips 16-bit pixels to 255
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_image_reader_preserves_sixteen_bit_pixels[.tiff] - PHY-001: legacy convert('L') clips 16-bit pixels to 255
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_zero_image_keeps_unsigned_eight_bit_dtype - IO-004: a zero maximum incorrectly selects uint64
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_raw_stack_accepts_uppercase_dat_suffix - IO-001: the raw stack filter excludes uppercase .DAT
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_image_stack_accepts_case_variant_suffix - IO-001: the image stack filter is case sensitive
+XFAIL tests/scientific/test_legacy_image_contract.py::test_legacy_image_stack_excludes_hidden_frames - IO-001: hidden image files enter the frame stack
+XFAIL tests/scientific/test_lines.py::test_reverse_axis_line_includes_every_pixel[start0-end0-expected0] - PHY-003: reverse axis lines return only their start
+XFAIL tests/scientific/test_lines.py::test_reverse_axis_line_includes_every_pixel[start1-end1-expected1] - PHY-003: reverse axis lines return only their start
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[too-small] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[unknown-window] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[too-short] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[boolean-length] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[nan] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_smoothing.py::test_smoothing_rejects_invalid_parameters[infinity] - PHY-009: invalid smoothing parameters do not raise a validation error
+XFAIL tests/scientific/test_zero_image_precision.py::test_zero_image_preserves_declared_dtype[png16-package] - PHY-001: convert('L') reduces declared uint16 to uint8
+XFAIL tests/scientific/test_zero_image_precision.py::test_zero_image_preserves_declared_dtype[png16-legacy] - IO-004: a zero maximum incorrectly selects uint64
+XFAIL tests/scientific/test_zero_image_precision.py::test_zero_image_preserves_declared_dtype[tiff16-package] - PHY-001: convert('L') reduces declared uint16 to uint8
+XFAIL tests/scientific/test_zero_image_precision.py::test_zero_image_preserves_declared_dtype[tiff16-legacy] - IO-004: a zero maximum incorrectly selects uint64
+XFAIL tests/gui/test_axes.py::test_energy_axis_preserves_small_steps[LEEM] - PHY-004: recursive two-decimal rounding loses small steps
+XFAIL tests/gui/test_axes.py::test_energy_axis_preserves_small_steps[LEED] - PHY-004: recursive two-decimal rounding loses small steps
+XFAIL tests/gui/test_axes.py::test_energy_axis_rejects_metadata_count_mismatch[LEEM] - PHY-004: maximum energy is not checked against frame count
+XFAIL tests/gui/test_axes.py::test_energy_axis_rejects_metadata_count_mismatch[LEED] - PHY-004: maximum energy is not checked against frame count
+XFAIL tests/gui/test_axes.py::test_pinned_point_uses_time_axis - PHY-006: pinned LEEM curves use the energy axis for time data
+XFAIL tests/gui/test_axes.py::test_leed_extraction_uses_time_axis[beam] - PHY-006: LEED curves use the energy axis for time data
+XFAIL tests/gui/test_axes.py::test_leed_extraction_uses_time_axis[average] - PHY-006: LEED curves use the energy axis for time data
+XFAIL tests/gui/test_axes.py::test_initial_leed_time_title_has_seconds - PHY-006: initial LEED time title shows energy and eV
+XFAIL tests/gui/test_axes.py::test_navigation_displays_the_last_frame[LEEM] - NAV-001: last image is excluded although navigation advances
+XFAIL tests/gui/test_axes.py::test_navigation_displays_the_last_frame[LEED] - NAV-001: last image is excluded although navigation advances
+XFAIL tests/gui/test_exports.py::test_leed_export_uses_inclusive_fractional_mean - PHY-002: exported LEED mean divides nine pixels by four
+XFAIL tests/gui/test_exports.py::test_leed_average_export_keeps_equal_beam_weight - PHY-002: saved average inherits incorrectly scaled beam means
+XFAIL tests/gui/test_exports.py::test_time_export_uses_seconds_axis[LEEM] - PHY-006: time exports contain the energy axis
+XFAIL tests/gui/test_exports.py::test_time_export_uses_seconds_axis[LEED] - PHY-006: time exports contain the energy axis
+XFAIL tests/gui/test_exports.py::test_time_export_labels_time_header[LEEM] - PHY-006: time exports retain the energy header
+XFAIL tests/gui/test_exports.py::test_time_export_labels_time_header[LEED] - PHY-006: time exports retain the energy header
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-beam] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-0] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-1] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-2] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-3] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-4] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[left-5] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-beam] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-0] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-1] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-2] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-3] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-4] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_background_export_every_intensity[right-5] - PHY-002: beam means divide 121 pixels by 100; backgrounds divide nine by four
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[0-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[1-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[2-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[3-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[4-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[5-1] - PHY-008: second beam exports backgrounds starting at index one instead of six
+XFAIL tests/gui/test_exports.py::test_automatic_background_rejects_out_of_frame_windows - PHY-008: automatic backgrounds are stored outside the frame
+XFAIL tests/gui/test_extraction.py::test_rectangle_mean_counts_inclusive_pixels[forward] - PHY-002: rectangle sum is divided by endpoint differences
+XFAIL tests/gui/test_extraction.py::test_rectangle_mean_counts_inclusive_pixels[reverse] - PHY-002: rectangle sum is divided by endpoint differences
+XFAIL tests/gui/test_extraction.py::test_leed_mean_counts_all_nine_pixels - PHY-002: nine included pixels are divided by four
+XFAIL tests/gui/test_extraction.py::test_leed_average_weights_beam_means_equally - PHY-002: average combines incorrectly scaled beam means
+XFAIL tests/gui/test_transforms.py::test_zero_reflectivity_is_finite_zero - PHY-007: zero intensity normalizes to NaN
+XFAIL tests/gui/test_transforms.py::test_repeated_smoothed_hover_keeps_fractional_values - PHY-005: hover cache truncates smoothed values to uint16
+XFAIL tests/gui/test_transforms.py::test_reflectivity_toggle_invalidates_smoothed_hover - PHY-007: reflectivity toggle leaves old smoothed values cached
+177 passed, 94 xfailed, 26 warnings, 16 subtests passed in 7.79s

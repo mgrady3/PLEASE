@@ -25,7 +25,7 @@ The [scientific contract](scientific-contract.md) defines the intended rules.
 | PHY-009 | `LEEMFUNCTIONS.smooth`; TRANS-LENGTH | Explicit validation error versus `None` for too-small/boolean length or unknown window, empty result for a too-short curve, nonfinite output for NaN/inf | Six strict expected failures below; validate finite input and effective window length before convolution | Reproduced smoothing validation defect; Phase 3 |
 | PHY-010 | `LEEMFUNCTIONS.getRectCorners/crop_images`; LEEM-REGION | Equal corners should be valid and bounds rejected; actual equal-corner result `None`, outside slices silently empty/clipped | Two degenerate-corner and four boundary strict expected failures below; normalize inclusive corners and validate bounds | Reproduced region validation defects; Phase 3 |
 | IO-003 | `WorkerThread.output_to_Text`; OUT-TEXT | Reject empty/unequal curves before writing versus discarded extra intensities, `IndexError` after partial output, or header-only empty file | Three strict expected failures below; validate row lengths before opening output | Reproduced text validation defects; Phase 3 |
-| IO-004 | `LEEMFUNCTIONS.read_img`; LOAD-*-IMG | All-zero decoded 8-bit image should stay uint8; observed uint64 from maximum-based dtype guessing | Executed zero-image contract node below; derive depth from source encoding | Reproduced image dtype defect; Phase 3 |
+| IO-004 | `LEEMFUNCTIONS.read_img`; LOAD-*-IMG | Declared 8/16-bit zero images should retain encoded unsigned dtype; legacy output is uint64 from maximum-based dtype guessing | Executed zero-image contract node below; derive depth from source encoding | Reproduced image dtype defect; Phase 3 |
 | NAV-001 | `Viewer.showLEEMImage/showLEEDImage`; NAV-FRAME | Last frame's image and title agree versus `range(shape[2]-1)` excluding last image | Two distinguishable frames, navigate to final index; capture image data/title for LEEM and LEED; include one-frame stack | Reproduced final-frame display defect; Phase 4 |
 | UI-001 | `Viewer.outputIV`; OUT-LEEM/LEED | Chosen directory preserved versus indexing dialog result `[0]` | Actual Qt directory result type, temporary output directory and canceled dialogs; verify no incorrect path or partial output | Current supplied-directory exports pass; native cancellation/error behavior unverified; Phases 2/4 |
 | AUX-001 | `source/process_ascii.py:main`; AUX-ASCII | Clear valid/invalid conversion versus exact CRLF marker/trailing-space assumptions and unset index | Tiny ASCII fixture with explicit marker/endianness and malformed variants; decide supported format before advertising | Investigation pending; Phase 3 |
@@ -49,7 +49,8 @@ GUI checks use `python -m pytest tests/gui -q -ra`; their fixtures select Qt
 the linked records. These separate branch counts overlap and must not be added
 as though they were an integrated test run. The later runtime commit `7be4b5a425592f2e76905bdd45faf35fa4b6ad7d`
 adds the Ubuntu EGL prerequisite without changing application source. Final
-combined integration and independent reviews remain pending.
+combined integration and independent reviews are recorded in the
+[acceptance mapping](phase-1-acceptance.md); owner final review remains pending.
 
 Each table gives exact node names with parameter cases as recorded by its
 owning evidence document. Strict expected failures assert intended answers,
@@ -123,7 +124,7 @@ Nodes below are under `tests/gui/test_exports.py`.
 | PHY-002 | `test_leed_average_export_keeps_equal_beam_weight` | Equal-weight window means 1 and 3 average to 2 in `curve.txt`; actual file has 3.46875 | Phase 3 |
 | PHY-006 | `test_time_export_uses_seconds_axis` (LEEM/LEED) | `[0,.25,.5,.75]`; actual `[-.1,0,.1,.2]` | Phases 3/4 |
 | PHY-006 | `test_time_export_labels_time_header` (LEEM/LEED) | `t\tI`; actual `E\tI` | Phases 3/4 |
-| PHY-008 | `test_export_associates_each_background_with_its_beam[1]` | Second beam's first background is the impulse in frame 6; actual is frame 1, from the first beam. First-beam association passes. | Phases 3/4 |
+| PHY-008 | `test_export_associates_each_background_with_its_beam[k-beam]` (k=0..5, beam=0..1) | All six first-beam associations pass. Second beam expects impulse frames 6..11; actual frames 1..6 belong to the wrong background group. | Phases 3/4 |
 | PHY-008 | `test_automatic_background_rejects_out_of_frame_windows` | Reject an unbounded background layout for beam center `(5,5)`, radius 5, in a 40×40 frame; actual stores six windows including negative coordinates | Phase 4 |
 
 ### Additional passing evidence and unresolved claims
@@ -158,3 +159,22 @@ It records startup, loading, extraction, export, shutdown, inspected screenshots
 and bounded timings. Full 300/260-frame measurements are a dated Phase 2
 follow-up before Phase 4 sets budgets. Manual desktop and other-platform
 acceptance remain open. See [Phase 1 acceptance mapping](phase-1-acceptance.md).
+
+## Final coverage-gap reconciliation (2026-12-02)
+
+The all-zero and independent background additions extend the earlier checkpoints;
+the old branch counts above are historical, not the final integration total.
+See [acceptance mapping](phase-1-acceptance.md) for the final source revisions,
+combined command/results and independent review boundary.
+
+| ID / requirement | Exact added nodes | Independent expectation and disposition |
+| --- | --- | --- |
+| PHY-001 / IO-004: encoded uint16 zeros | `tests/scientific/test_zero_image_precision.py::test_zero_image_preserves_values[png16-package,png16-legacy,tiff16-package,tiff16-legacy]` and `test_zero_image_preserves_declared_dtype` with the same four cases | Literal 2×3 uint16 zero PNG/TIFF fixtures: four exact value/shape checks pass; four strict dtype xfails expect uint16 but observe package uint8 / legacy uint64. See [zero-image checks](zero-image-checks.md). Phase 3 corrections remain open. |
+| PHY-002: every background export intensity | `tests/gui/test_exports.py::test_background_export_every_intensity[position-window]`: positions left/right, windows beam/0..5 (14 cases) | Independent `(160,200,14)` stack, literal centers, one impulse per background and beam. Every parsed axis/intensity row is checked; intended beam values 13/121 and 14/121, background j value (j+1)/9. Actual denominator is 100 for beams and 4 for backgrounds. Fourteen strict xfails; Phase 3. |
+| PHY-008: all background associations | `tests/gui/test_exports.py::test_export_associates_each_background_with_its_beam[k-beam]` (12 cases) | All fourteen rows compared with literal unit impulses after factoring amplitude out to isolate association. Six first-beam cases pass; six second-beam cases strictly xfail. Expected frame 6+k, actual 1+k. Phases 3/4. |
+
+The fourteen-frame export fixture replaces the earlier twelve-background-only
+fixture. [Export evidence](export-characterization.md) records literal geometry,
+headers, filename/axis checks and independent full-value expectations. These
+coverage closures do not repair PHY-001, IO-004, PHY-002 or PHY-008, and do not
+convert deferred native desktop/lifecycle investigations into passes.
