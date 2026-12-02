@@ -21,7 +21,7 @@ import LEEMFUNCTIONS as LF
 import numpy as np
 from configinfo import output_environment_config
 from experiment import Experiment
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 # TODO: Consider splitting to multiple classes for separate tasks
 
@@ -370,7 +370,7 @@ class WorkerThread(QtCore.QThread):
                 header = len(infile.read()) - bytes_per_pixel * w * h
                 infile.seek(0)
                 fmtstr = byte_order + 'u' + str(bytes_per_pixel)
-                data = np.fromstring(infile.read()[header:], fmtstr).reshape((h, w))
+                data = np.frombuffer(infile.read()[header:], fmtstr).copy().reshape((h, w))
                 with open(os.path.join(outdir, file.split('.')[0]+'.dat'), 'wb') as outfile:
                     data.tofile(outfile)
         self.done.emit()

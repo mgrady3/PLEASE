@@ -91,7 +91,7 @@ class Experiment(object):
         :return:
         """
         with open(fl, 'r') as f:
-            self.loaded_settings = yaml.load(f)
+            self.loaded_settings = yaml.safe_load(f)
         try:
             # Parse Settings into sub groups
             exp_settings = self.loaded_settings['Experiment']
@@ -139,7 +139,7 @@ class Experiment(object):
         """
         test_file = '/Users/Maxwell/Desktop/141020_03_LEEM-IV_50FOV.yaml'
         with open(test_file, 'r') as f:
-            self.loaded_settings = yaml.load(f)
+            self.loaded_settings = yaml.safe_load(f)
         self._Test = True
 
     def test_fill(self):

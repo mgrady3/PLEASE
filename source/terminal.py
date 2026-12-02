@@ -9,7 +9,7 @@ Contained here are all classes for creating a mock Terminal widget
 which can be docked to the QMainWindow and receive messages from stdout/stderr
 """
 import sys
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtGui, QtWidgets
 
 
 class CustomStream(QtCore.QObject):
@@ -62,7 +62,7 @@ class MessageConsole(QtWidgets.QWidget):
     @QtCore.pyqtSlot(str)
     def set_message(self, message):
         """Update QTextEdit with string from sys.stdout or sys.stderr."""
-        self.textedit.moveCursor(QtGui.QTextCursor.End)
+        self.textedit.moveCursor(QtGui.QTextCursor.MoveOperation.End)
         self.textedit.insertPlainText(message)
 
     def closeEvent(self, event):

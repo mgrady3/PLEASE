@@ -6,7 +6,7 @@ In order to make the PLEASE software package a more well rounded and full featur
 
 The modernization branches use Python 3.15.2 and uv 0.13.12. From the repository
 root, run `uv sync --locked`, then
-`uv run --locked python -m pytest please/model/tests scripts/tests`.
+`uv run --locked python -m pytest tests/runtime please/model/tests scripts/tests`.
 Build the existing package with `uv build --no-sources`. These commands do not
 require a display. Optional notebook tooling is installed with
 `uv sync --locked --group notebooks`.
@@ -14,11 +14,18 @@ require a display. Optional notebook tooling is installed with
 Current uv can provision the pinned Python automatically. See
 [runtime evidence](docs/modernization/runtime.md) for verified isolated setup,
 interpreter selection, and dependency versions.
-At the dependency-only boundary, GUI startup still needs the separately reviewed
-PyQt6 source migration. Reader tests also await removal of `pkg_resources` in the
+Launch the PyQt6 desktop from the repository root with
+`uv run --locked python source/main.py` on a machine with a working display.
+The runtime tests exercise a real Qt window offscreen and close it explicitly.
+Reader tests still await removal of `pkg_resources` in the
 portable-fixture change. Ruff and ty configuration is deferred to Phase 2.
 The build still packages the existing partial `please` library, not an installed
 desktop entry point; packaging the complete application remains Phase 2 work.
+
+Experiment files use ordinary YAML data. Python-specific YAML object tags are
+rejected by `safe_load`; this intentional compatibility restriction avoids
+constructing Python objects from configuration files. Missing time-series keys
+retain their legacy defaults. Invalid schema handling is still Phase 3 work.
 
 ## Code Guidelines
 I generally try to follow the PEP-8 python coding convention. However, I have not adhered to this with 100% strictness. Notable departures include a maximum allowed line length of 120 characters and sometimes unorthodox naming conventions. Many variables and methods in the source code require long names to be adequately descriptive. I favor descriptive naming at the expense of longer lines in the source code. Also, I choose to capitalize the acronyms LEEM and LEED which feature in numerous variable and method names. This sometimes leads to unorthodox naming compared to that suggested by PEP-8. When contributing to this source code, I simply ask that any and all variables, methods, and classes be labeled in a descriptive manner with LEEM/LEED capitalized. Outside of that, I do not ask that you must follow PEP-8 with 100% strictness.

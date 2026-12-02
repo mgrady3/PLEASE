@@ -11,7 +11,7 @@ user selected areas in LEEM and LEED images.
 Colors are chosen from Flat UI colors based on the Google Material Design UI
 """
 
-from PyQt5 import QtGui
+from PyQt6 import QtGui
 
 
 class Palette(object):

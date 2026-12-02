@@ -21,7 +21,7 @@ import sys
 import yaml
 import numpy as np
 import pyqtgraph as pg
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtGui, QtWidgets
 
 # local project imports
 import LEEMFUNCTIONS as LF
@@ -80,8 +80,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setupMenu()
 
         self.setupDockableWidgets()
-        self.addDockWidget(QtCore.Qt.LeftDockWidgetArea, self.dockwidget)
-        self.addDockWidget(QtCore.Qt.BottomDockWidgetArea, self.bottomdock)
+        self.addDockWidget(QtCore.Qt.DockWidgetArea.LeftDockWidgetArea, self.dockwidget)
+        self.addDockWidget(QtCore.Qt.DockWidgetArea.BottomDockWidgetArea, self.bottomdock)
 
     def setupDockableWidgets(self):
         """Dock control and information widgets to main window."""
@@ -121,92 +121,92 @@ class MainWindow(QtWidgets.QMainWindow):
         helpMenu = self.menubar.addMenu("Help")
 
         # File menu
-        self.createYAMLAction = QtWidgets.QAction("Generate Experiment Config File", self)
+        self.createYAMLAction = QtGui.QAction("Generate Experiment Config File", self)
         self.createYAMLAction.triggered.connect(self.viewer.createExperimentConfigFile)
         fileMenu.addAction(self.createYAMLAction)
 
-        self.exitAction = QtWidgets.QAction("Exit", self)
+        self.exitAction = QtGui.QAction("Exit", self)
         self.exitAction.setShortcut('Ctrl+Q')
         self.exitAction.triggered.connect(self.quit)
         fileMenu.addAction(self.exitAction)
 
         # LEEM menu
-        self.outputLEEMAction = QtWidgets.QAction("Output I(V)", self)
+        self.outputLEEMAction = QtGui.QAction("Output I(V)", self)
         self.outputLEEMAction.triggered.connect(lambda: self.viewer.outputIV(datatype='LEEM'))
         LEEMMenu.addAction(self.outputLEEMAction)
 
-        self.clearLEEMAction = QtWidgets.QAction("Clear I(V)", self)
+        self.clearLEEMAction = QtGui.QAction("Clear I(V)", self)
         self.clearLEEMAction.triggered.connect(self.viewer.clearLEEMIV)
         LEEMMenu.addAction(self.clearLEEMAction)
 
         rectMenu = LEEMMenu.addMenu("Window Extraction")
-        self.enableLEEMRectAction = QtWidgets.QAction("Enable LEEM Window Extraction", self)
+        self.enableLEEMRectAction = QtGui.QAction("Enable LEEM Window Extraction", self)
         self.enableLEEMRectAction.triggered.connect(self.viewer.enableLEEMWindow)
         rectMenu.addAction(self.enableLEEMRectAction)
 
-        self.disableLEEMRectAction = QtWidgets.QAction("Disable LEEM Window Extraction", self)
+        self.disableLEEMRectAction = QtGui.QAction("Disable LEEM Window Extraction", self)
         self.disableLEEMRectAction.triggered.connect(self.viewer.disableLEEMWindow)
         rectMenu.addAction(self.disableLEEMRectAction)
 
-        self.clearWindowsAction = QtWidgets.QAction("Clear Windows", self)
+        self.clearWindowsAction = QtGui.QAction("Clear Windows", self)
         self.clearWindowsAction.triggered.connect(self.viewer.clearLEEMWindows)
         rectMenu.addAction(self.clearWindowsAction)
 
-        self.extractLEEMWindowAction = QtWidgets.QAction("Extract I(V) from Windows", self)
+        self.extractLEEMWindowAction = QtGui.QAction("Extract I(V) from Windows", self)
         self.extractLEEMWindowAction.triggered.connect(self.viewer.extractLEEMWindows)
         self.extractLEEMWindowAction.setEnabled(self.viewer.LEEMRectWindowEnabled)
         rectMenu.addAction(self.extractLEEMWindowAction)
 
         lineprofileMenu = LEEMMenu.addMenu("Line Profile Analysis")
-        self.enableLEEMLinesAction = QtWidgets.QAction("Enable LEEM Line Profile", self)
+        self.enableLEEMLinesAction = QtGui.QAction("Enable LEEM Line Profile", self)
         self.enableLEEMLinesAction.triggered.connect(self.viewer.enableLEEMLineProfile)
         lineprofileMenu.addAction(self.enableLEEMLinesAction)
 
-        self.disableLEEMLinesAction = QtWidgets.QAction("Disable LEEM Line Profile", self)
+        self.disableLEEMLinesAction = QtGui.QAction("Disable LEEM Line Profile", self)
         self.disableLEEMLinesAction.triggered.connect(self.viewer.disableLEEMLineProfile)
         lineprofileMenu.addAction(self.disableLEEMLinesAction)
 
-        self.clearLEEMLineProfileAction = QtWidgets.QAction("Clear Line Profiles", self)
+        self.clearLEEMLineProfileAction = QtGui.QAction("Clear Line Profiles", self)
         self.clearLEEMLineProfileAction.triggered.connect(self.viewer.clearLEEMLines)
         lineprofileMenu.addAction(self.clearLEEMLineProfileAction)
 
-        self.extractLEEMLineProfileAction = QtWidgets.QAction("Extract Line Profile", self)
+        self.extractLEEMLineProfileAction = QtGui.QAction("Extract Line Profile", self)
         self.extractLEEMLineProfileAction.triggered.connect(self.viewer.extractLEEMLineProfiles)
         self.extractLEEMLineProfileAction.setEnabled(self.viewer.LEEMLineProfileEnabled)
         lineprofileMenu.addAction(self.extractLEEMLineProfileAction)
 
-        self.toggleLEEMReflectivityAction = QtWidgets.QAction("Toggle Reflectivty", self)
+        self.toggleLEEMReflectivityAction = QtGui.QAction("Toggle Reflectivty", self)
         self.toggleLEEMReflectivityAction.triggered.connect(lambda: self.viewer.toggleReflectivity(data="LEEM"))
         LEEMMenu.addAction(self.toggleLEEMReflectivityAction)
 
         # LEED menu
-        self.extractAction = QtWidgets.QAction("Extract I(V)", self)
+        self.extractAction = QtGui.QAction("Extract I(V)", self)
         # extractAction.setShortcut("Ctrl-E")
         self.extractAction.triggered.connect(self.viewer.processLEEDIV)
         LEEDMenu.addAction(self.extractAction)
 
-        self.clearAction = QtWidgets.QAction("Clear I(V)", self)
+        self.clearAction = QtGui.QAction("Clear I(V)", self)
         self.clearAction.triggered.connect(self.viewer.clearLEEDIV)
         LEEDMenu.addAction(self.clearAction)
 
-        self.averageIVAction = QtWidgets.QAction("Average IV", self)
+        self.averageIVAction = QtGui.QAction("Average IV", self)
         self.averageIVAction.triggered.connect(self.viewer.averageLEEDIV)
         LEEDMenu.addAction(self.averageIVAction)
 
-        self.autoBackground = QtWidgets.QAction("Auto Background Selection", self)
+        self.autoBackground = QtGui.QAction("Auto Background Selection", self)
         self.autoBackground.triggered.connect(self.viewer.LEEDAutoBackgroundSelection2)
         LEEDMenu.addAction(self.autoBackground)
 
-        self.undoSelection = QtWidgets.QAction("Undo Selection", self)
+        self.undoSelection = QtGui.QAction("Undo Selection", self)
         self.undoSelection.triggered.connect(self.viewer.undoLEEDSelection)
         LEEDMenu.addAction(self.undoSelection)
 
-        self.toggleLEEDReflectivityAction = QtWidgets.QAction("Toggle Reflectivty", self)
+        self.toggleLEEDReflectivityAction = QtGui.QAction("Toggle Reflectivty", self)
         self.toggleLEEDReflectivityAction.triggered.connect(lambda: self.viewer.toggleReflectivity(data="LEED"))
         # LEEDMenu.addAction(self.toggleLEEDReflectivityAction)  # TODO: If this feature is added; enable menu action
 
         # Help menu
-        self.genConfigInfoFileAction = QtWidgets.QAction("Generate User Config File", self)
+        self.genConfigInfoFileAction = QtGui.QAction("Generate User Config File", self)
         self.genConfigInfoFileAction.triggered.connect(self.viewer.generateConfigInfo)
         helpMenu.addAction(self.genConfigInfoFileAction)
 
@@ -254,7 +254,7 @@ class Viewer(QtWidgets.QWidget):
         rely on checking if certain structures contain data.
         """
         self.staticLEEMplot = pg.PlotWidget()  # not displayed until User clicks LEEM image
-        self.staticLEEMplot.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+        self.staticLEEMplot.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
 
         # container for circular patches indicating locations of User clicks in LEEM image
         self.LEEMcircs = []
@@ -464,8 +464,8 @@ class Viewer(QtWidgets.QWidget):
         RectSettingLabel = QtWidgets.QLabel("Enter LEED Window Side Length [even integer]")
         LEEDRectSettingVBox.addWidget(RectSettingLabel)
         self.LEEDRectEntry = QtWidgets.QLineEdit()
-        self.LEEDRectEntry.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                         QtWidgets.QSizePolicy.Minimum)
+        self.LEEDRectEntry.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                         QtWidgets.QSizePolicy.Policy.Minimum)
         entryHBox = QtWidgets.QHBoxLayout()
         entryHBox.addWidget(self.LEEDRectEntry)
         entryHBox.addStretch()
@@ -508,8 +508,8 @@ class Viewer(QtWidgets.QWidget):
         LEED_rect_setting_label = QtWidgets.QLabel("Enter LEED Window Side Length [even integer]")
         LEED_window_size_vbox.addWidget(LEED_rect_setting_label)
         self.LEED_rect_setting_entry = QtWidgets.QLineEdit()
-        self.LEED_rect_setting_entry.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                                   QtWidgets.QSizePolicy.Minimum)
+        self.LEED_rect_setting_entry.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                                   QtWidgets.QSizePolicy.Policy.Minimum)
         LEED_window_size_vbox.addWidget(self.LEED_rect_setting_entry)
         self.LEED_rect_setting_button = QtWidgets.QPushButton("Apply Window Size", self)
         self.LEED_rect_setting_button.clicked.connect(self.apply_LEED_window_size)
@@ -538,8 +538,8 @@ class Viewer(QtWidgets.QWidget):
         crosshairLabel = QtWidgets.QLabel("Enter LEEM crosshair line width [int]")
         crosshairVBox.addWidget(crosshairLabel)
         self.crosshairText = QtWidgets.QLineEdit()
-        self.crosshairText.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                         QtWidgets.QSizePolicy.Minimum)
+        self.crosshairText.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                         QtWidgets.QSizePolicy.Policy.Minimum)
         crosshairVBox.addWidget(self.crosshairText)
         buttonHbox = QtWidgets.QHBoxLayout()
         self.apply_settings_crosshair_button = QtWidgets.QPushButton("Apply Settings", self)
@@ -559,8 +559,8 @@ class Viewer(QtWidgets.QWidget):
         LEEM_Linewidth_Label = QtWidgets.QLabel("Enter LEEM I(V) plot linewidth [int]")
         LEEM_Linewidth_VBox.addWidget(LEEM_Linewidth_Label)
         self.LEEM_Linewidth_Text = QtWidgets.QLineEdit()
-        self.LEEM_Linewidth_Text.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                               QtWidgets.QSizePolicy.Minimum)
+        self.LEEM_Linewidth_Text.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                               QtWidgets.QSizePolicy.Policy.Minimum)
         LEEM_Linewidth_VBox.addWidget(self.LEEM_Linewidth_Text)
         LEEM_Linewidth_Button_HBox = QtWidgets.QHBoxLayout()
         self.LEEM_Linewidth_Button = QtWidgets.QPushButton("Apply Settings", self)
@@ -580,8 +580,8 @@ class Viewer(QtWidgets.QWidget):
         crosshair_label = QtWidgets.QLabel("Enter LEEM crosshair line width [int]")
         LEEM_crosshair_vbox.addWidget(crosshair_label)
         self.crosshair_text = QtWidgets.QLineEdit()
-        self.crosshair_text.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                          QtWidgets.QSizePolicy.Minimum)
+        self.crosshair_text.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                          QtWidgets.QSizePolicy.Policy.Minimum)
         LEEM_crosshair_vbox.addWidget(self.crosshair_text)
         self.apply_settings_crosshair_button = QtWidgets.QPushButton("Apply Settings", self)
         self.apply_settings_crosshair_button.clicked.connect(self.validateWidth)
@@ -595,8 +595,8 @@ class Viewer(QtWidgets.QWidget):
         LEEM_IV_plot_linewidth_label = QtWidgets.QLabel("Enter LEEM I(V) plot linewidth [int]")
         LEEM_plot_settings_vbox.addWidget(LEEM_IV_plot_linewidth_label)
         self.LEEM_linewidth_text = QtWidgets.QLineEdit()
-        self.LEEM_linewidth_text.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
-                                               QtWidgets.QSizePolicy.Minimum)
+        self.LEEM_linewidth_text.setSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum,
+                                               QtWidgets.QSizePolicy.Policy.Minimum)
         LEEM_plot_settings_vbox.addWidget(self.LEEM_linewidth_text)
         self.LEEM_linewidth_button = QtWidgets.QPushButton("Apply Settings", self)
         self.LEEM_linewidth_button.clicked.connect(self.validateLEEMLinewidth)
@@ -677,16 +677,16 @@ class Viewer(QtWidgets.QWidget):
     def h_line():
         """Convienience to quickly add UI separators."""
         f = QtWidgets.QFrame()
-        f.setFrameShape(QtWidgets.QFrame.HLine)
-        f.setFrameShadow(QtWidgets.QFrame.Sunken)
+        f.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        f.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
         return f
 
     @staticmethod
     def v_line():
         """Convienience to quickly add UI separators."""
         f = QtWidgets.QFrame()
-        f.setFrameShape(QtWidgets.QFrame.VLine)
-        f.setFrameShadow(QtWidgets.QFrame.Sunken)
+        f.setFrameShape(QtWidgets.QFrame.Shape.VLine)
+        f.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
         return f
 
     def generateConfigInfo(self):
@@ -774,7 +774,7 @@ class Viewer(QtWidgets.QWidget):
         yamlFilter = "YAML (*.yaml);;YML (*.yml);;All Files (*)"
         homeDir = os.getenv("HOME")
         caption = "Select YAML Experiment Config File"
-        fileName = QtGui.QFileDialog.getOpenFileName(self, caption,
+        fileName = QtWidgets.QFileDialog.getOpenFileName(self, caption,
                                                      directory=homeDir,
                                                      filter=yamlFilter)
         if isinstance(fileName, str):
@@ -967,7 +967,7 @@ class Viewer(QtWidgets.QWidget):
             return
         elif datatype == 'LEEM' and self.hasdisplayedLEEMdata and self.LEEMselections:
             outdir = QtWidgets.QFileDialog.getExistingDirectory(self, "Select Output Directory",
-                                                                options=QtWidgets.QFileDialog.ShowDirsOnly)
+                                                                options=QtWidgets.QFileDialog.Option.ShowDirsOnly)
             try:
                 outdir = outdir[0]
             except IndexError:
@@ -1023,7 +1023,7 @@ class Viewer(QtWidgets.QWidget):
             # Query User for output directory
             # PyQt5 - This method now returns a tuple - we want only the first element
             outdir = QtWidgets.QFileDialog.getExistingDirectory(self, "Select Output Directory",
-                                                                options=QtWidgets.QFileDialog.ShowDirsOnly)
+                                                                options=QtWidgets.QFileDialog.Option.ShowDirsOnly)
             try:
                 outdir = outdir[0]
             except IndexError:
@@ -1535,9 +1535,9 @@ class Viewer(QtWidgets.QWidget):
             rect = QtCore.QRectF(topleft[0], topleft[1], width, height)
             self.LEEMRectCount += 1
             pen = QtGui.QPen()
-            pen.setStyle(QtCore.Qt.SolidLine)
+            pen.setStyle(QtCore.Qt.PenStyle.SolidLine)
             pen.setWidth(4)
-            # pen.setBrush(QtCore.Qt.red)
+            # pen.setBrush(QtCore.Qt.GlobalColor.red)
             pen.setColor(self.qcolors[self.LEEMRectCount - 1])
             rectitem = self.LEEMimageplotwidget.scene().addRect(rect, pen=pen)
             self.LEEMRects.append((rectitem, rect, pen, topleftmap, bottomrightmap))
@@ -1682,9 +1682,9 @@ class Viewer(QtWidgets.QWidget):
             ymp = self.leemdat.dat3d.shape[0] - 1 - int(mappedclick.y())
             self.secondclickmap = (xmp, ymp)  # array coordinates
             pen = QtGui.QPen()
-            pen.setStyle(QtCore.Qt.SolidLine)
+            pen.setStyle(QtCore.Qt.PenStyle.SolidLine)
             pen.setWidth(4)
-            # pen.setBrush(QtCore.Qt.red)
+            # pen.setBrush(QtCore.Qt.GlobalColor.red)
             pen.setColor(self.qcolors[len(self.LEEMLines)])
             line = self.LEEMimageplotwidget.scene().addLine(self.firstclick[0], self.firstclick[1],
                                                             self.secondclick[0], self.secondclick[1], pen=pen)
@@ -1894,9 +1894,9 @@ class Viewer(QtWidgets.QWidget):
             rect = QtCore.QRectF(topleftcorner.x(), topleftcorner.y(),
                                  2*self.boxrad, 2*self.boxrad)
             pen = QtGui.QPen()
-            pen.setStyle(QtCore.Qt.SolidLine)
+            pen.setStyle(QtCore.Qt.PenStyle.SolidLine)
             pen.setWidth(6)  # Changed for image clarity - set to 4 or below if too thick
-            # pen.setBrush(QtCore.Qt.red)
+            # pen.setBrush(QtCore.Qt.GlobalColor.red)
             pen.setColor(self.qcolors[self.LEEDclicks - 1])
             rectitem = self.LEEDimage.scene().addRect(rect, pen=pen)  # QGraphicsRectItem
 
@@ -1951,9 +1951,9 @@ class Viewer(QtWidgets.QWidget):
             ya = self.LEEDclickpos[idx][1]  # array cooridnates
 
             pen = QtGui.QPen()
-            pen.setStyle(QtCore.Qt.SolidLine)
+            pen.setStyle(QtCore.Qt.PenStyle.SolidLine)
             pen.setWidth(4)
-            pen.setBrush(QtCore.Qt.white)
+            pen.setBrush(QtCore.Qt.GlobalColor.white)
 
             # Create Rectangular patches and add to scene
 
@@ -2091,9 +2091,9 @@ class Viewer(QtWidgets.QWidget):
             ya = self.LEEDclickpos[idx][1]  # array cooridnates
 
             pen = QtGui.QPen()
-            pen.setStyle(QtCore.Qt.SolidLine)
+            pen.setStyle(QtCore.Qt.PenStyle.SolidLine)
             pen.setWidth(4)
-            pen.setBrush(QtCore.Qt.white)
+            pen.setBrush(QtCore.Qt.GlobalColor.white)
 
             radius_to_center = r1 + buf + r2
 
@@ -2253,7 +2253,7 @@ class Viewer(QtWidgets.QWidget):
         if self.staticLEEMplot.isVisible():
             self.staticLEEMplot.close()
             self.staticLEEMplot = pg.PlotWidget()  # reset to new plot instance but don't call show()
-            self.staticLEEMplot.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+            self.staticLEEMplot.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.LEEMclicks = 0
         self.LEEMselections = []
         self.LEEMcircs = []
@@ -2293,7 +2293,7 @@ class Viewer(QtWidgets.QWidget):
             # handle LEEM navigation
             maxIdx = self.leemdat.dat3d.shape[2] - 1
             minIdx = 0
-            if (event.key() == QtCore.Qt.Key_Left) and \
+            if (event.key() == QtCore.Qt.Key.Key_Left) and \
                (self.curLEEMIndex >= minIdx + 1):
                 self.curLEEMIndex -= 1
                 self.showLEEMImage(self.curLEEMIndex)
@@ -2306,7 +2306,7 @@ class Viewer(QtWidgets.QWidget):
                 # self.LEEMimageplotwidget.setTitle(title.format(energy))
                 self.LEEMimtitle.setText(title)
                 """
-            elif (event.key() == QtCore.Qt.Key_Right) and \
+            elif (event.key() == QtCore.Qt.Key.Key_Right) and \
                  (self.curLEEMIndex <= maxIdx - 1):
                 self.curLEEMIndex += 1
                 self.showLEEMImage(self.curLEEMIndex)
@@ -2335,7 +2335,7 @@ class Viewer(QtWidgets.QWidget):
             # handle LEED navigation
             maxIdx = self.leeddat.dat3d.shape[2] - 1
             minIdx = 0
-            if (event.key() == QtCore.Qt.Key_Left) and \
+            if (event.key() == QtCore.Qt.Key.Key_Left) and \
                (self.curLEEDIndex >= minIdx + 1):
                 self.curLEEDIndex -= 1
 
@@ -2346,7 +2346,7 @@ class Viewer(QtWidgets.QWidget):
                                                  self.curLEEDIndex)
                 self.LEEDTitle.setText(title.format(energy))
                 """
-            elif (event.key() == QtCore.Qt.Key_Right) and \
+            elif (event.key() == QtCore.Qt.Key.Key_Right) and \
                  (self.curLEEDIndex <= maxIdx - 1):
                 self.curLEEDIndex += 1
 
