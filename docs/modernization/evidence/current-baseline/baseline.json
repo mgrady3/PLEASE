@@ -1,0 +1,290 @@
+{
+  "source_revision": "5914b5d3405556c94346310d345a8b3083f00301",
+  "python": "3.15.2",
+  "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "qt": "6.12.1",
+  "pyqt": "6.12.1",
+  "qt_platform": "offscreen",
+  "settings": {
+    "smoothing": false,
+    "normalization": false,
+    "frame_count": 4
+  },
+  "workflows": {
+    "LEEM": {
+      "frames": [
+        {
+          "file": "20141023_01_000.dat",
+          "sha256": "542fbb4f282144463486c5ab3eacd4b00e15975689fe5a1e397dd95819c45812"
+        },
+        {
+          "file": "20141023_01_001.dat",
+          "sha256": "b61ef2bcb4064ebf2ae90b8618959fe507bd16d27ee1d7758a66fff344f3a5fd"
+        },
+        {
+          "file": "20141023_01_002.dat",
+          "sha256": "29523f3e7e388fd8b3dad4bb5cf765130716b3b1505f69f494f1835af1b24cf8"
+        },
+        {
+          "file": "20141023_01_003.dat",
+          "sha256": "dd738dcc799f70b497c41324a258b039b2846c941350bc71121aebb30165084b"
+        }
+      ],
+      "shape": [
+        600,
+        592,
+        4
+      ],
+      "energy": {
+        "Max": -9.6,
+        "Min": -9.9,
+        "Step": 0.1
+      },
+      "dtype": "unsigned 16-bit",
+      "byte_order": "L",
+      "header_bytes": 520,
+      "load_display_seconds": 0.018635927001014352,
+      "actual_shape": [
+        600,
+        592,
+        4
+      ],
+      "axis": [
+        -9.9,
+        -9.8,
+        -9.7,
+        -9.6
+      ],
+      "hover_handler_seconds": 0.0010639659885782748,
+      "point_selection_seconds": 0.002159442999982275,
+      "selections_xy": [
+        [
+          100,
+          100
+        ]
+      ],
+      "independent_point": [
+        490,
+        469,
+        495,
+        480
+      ],
+      "plotted_curves": [
+        {
+          "axis": [
+            -9.9,
+            -9.8,
+            -9.7,
+            -9.6
+          ],
+          "intensity": [
+            490,
+            469,
+            495,
+            480
+          ]
+        }
+      ],
+      "export_seconds": 0.014396225000382401,
+      "exports": [
+        {
+          "file": "leem-curve0.txt",
+          "header": [
+            "E",
+            "I"
+          ],
+          "rows": [
+            [
+              -9.9,
+              490.0
+            ],
+            [
+              -9.8,
+              469.0
+            ],
+            [
+              -9.7,
+              495.0
+            ],
+            [
+              -9.6,
+              480.0
+            ]
+          ]
+        }
+      ],
+      "process_peak_rss_kib": 123400
+    },
+    "LEED": {
+      "frames": [
+        {
+          "file": "LEED_IV__000_000.dat",
+          "sha256": "1be3e1cacd01dbf8b2808101c9cd7075e870653df78ebdb85634d9ae46dd9028"
+        },
+        {
+          "file": "LEED_IV__000_001.dat",
+          "sha256": "38bdc3fe21340c2e744f3e1785fc6757e123e1dc53a6002dae5b91ce0a06d1eb"
+        },
+        {
+          "file": "LEED_IV__000_002.dat",
+          "sha256": "b134e5f8cc037c6a27ec6a128e9353ef546e71891b1dd054b5b2ef136d68c0f5"
+        },
+        {
+          "file": "LEED_IV__000_003.dat",
+          "sha256": "82419f17dcad27394a6e0a08829cc1d0fdf4c4af08626f075085f94344f3fd7a"
+        }
+      ],
+      "shape": [
+        544,
+        576,
+        4
+      ],
+      "energy": {
+        "Max": 21.5,
+        "Min": 20.0,
+        "Step": 0.5
+      },
+      "dtype": "unsigned 16-bit",
+      "byte_order": "L",
+      "header_bytes": 0,
+      "load_display_seconds": 0.02066628899774514,
+      "actual_shape": [
+        544,
+        576,
+        4
+      ],
+      "axis": [
+        20.0,
+        20.5,
+        21.0,
+        21.5
+      ],
+      "selections_xy": [
+        [
+          100,
+          100
+        ],
+        [
+          200,
+          200
+        ]
+      ],
+      "radius": 1.0,
+      "beam_extraction_seconds": 0.0014259789895731956,
+      "independent_inclusive_means": [
+        [
+          13.666666666666666,
+          17.22222222222222,
+          15.222222222222221,
+          20.444444444444443
+        ],
+        [
+          12.666666666666666,
+          16.77777777777778,
+          15.222222222222221,
+          17.77777777777778
+        ]
+      ],
+      "plotted_curves": [
+        {
+          "axis": [
+            20.0,
+            20.5,
+            21.0,
+            21.5
+          ],
+          "intensity": [
+            30.75,
+            38.75,
+            34.25,
+            46.0
+          ]
+        },
+        {
+          "axis": [
+            20.0,
+            20.5,
+            21.0,
+            21.5
+          ],
+          "intensity": [
+            28.5,
+            37.75,
+            34.25,
+            40.0
+          ]
+        }
+      ],
+      "export_seconds": 0.005355678993510082,
+      "exports": [
+        {
+          "file": "leed-curve0.txt",
+          "header": [
+            "E",
+            "I"
+          ],
+          "rows": [
+            [
+              20.0,
+              30.75
+            ],
+            [
+              20.5,
+              38.75
+            ],
+            [
+              21.0,
+              34.25
+            ],
+            [
+              21.5,
+              46.0
+            ]
+          ]
+        },
+        {
+          "file": "leed-curve1.txt",
+          "header": [
+            "E",
+            "I"
+          ],
+          "rows": [
+            [
+              20.0,
+              28.5
+            ],
+            [
+              20.5,
+              37.75
+            ],
+            [
+              21.0,
+              34.25
+            ],
+            [
+              21.5,
+              40.0
+            ]
+          ]
+        }
+      ],
+      "matches_independent_inclusive_means": [
+        false,
+        false
+      ],
+      "beam_average_seconds": 0.0009026829939102754,
+      "plotted_average": [
+        29.625,
+        38.25,
+        34.25,
+        43.0
+      ],
+      "process_peak_rss_kib": 132540
+    }
+  },
+  "window_construct_render_seconds": 0.07407770399004221,
+  "status": "completed",
+  "console": "Welcome to PLEASE!\nUse the button bar to the left to load data for analysis.\nNew Data Path loaded from file: /tmp/please-baseline-ahzrws36/LEEM\nLoaded the following settings:\nExperiment:\n  Bit Size: 16\n  Byte Order: L\n  Data Path: /tmp/please-baseline-ahzrws36/LEEM\n  Data Type: Raw\n  Energy Parameters:\n    Max: -9.6\n    Min: -9.9\n    Step: 0.1\n  File Format: .dat\n  Image Parameters:\n    Height: 600\n    Width: 592\n  Name: test.yaml\n  Type: LEEM\nProcessing Data ...\nSearching for files in /tmp/please-baseline-ahzrws36/LEEM\nFirst file is 20141023_01_000.dat.\nCalculated Header Length of First File: 520\nCreating 3D Array ...\nWriting to file /tmp/please-baseline-current-5914/leem-curve0.txt ...\nFile output successfully\nNew Data Path loaded from file: /tmp/please-baseline-ahzrws36/LEED\nLoaded the following settings:\nExperiment:\n  Bit Size: 16\n  Byte Order: L\n  Data Path: /tmp/please-baseline-ahzrws36/LEED\n  Data Type: Raw\n  Energy Parameters:\n    Max: 21.5\n    Min: 20.0\n    Step: 0.5\n  File Format: .dat\n  Image Parameters:\n    Height: 544\n    Width: 576\n  Name: Columbia-MoS2\n  Type: LEED\nProcessing Data ...\nSearching for files in /tmp/please-baseline-ahzrws36/LEED\nFirst file is LEED_IV__000_000.dat.\nCalculated Header Length of First File: 0\nCreating 3D Array ...\nSetting LEED Window size to 2x2 ...\nWriting to file /tmp/please-baseline-current-5914/leed-curve0.txt ...\nFile output successfully\nWriting to file /tmp/please-baseline-current-5914/leed-curve1.txt ...\nFile output successfully\n",
+  "window_close_seconds": 0.0009969660022761673,
+  "window_visible_after_close": false
+}
