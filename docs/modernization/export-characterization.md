@@ -8,15 +8,15 @@ after current-runtime setup:
 uv run --locked python -m pytest tests/gui/test_exports.py -q -ra
 ```
 
-Actual execution used `/tmp/please-current-verify-env/bin/python`: **4 passed,
+Original execution used `/tmp/please-current-verify-env/bin/python`: **4 passed,
 8 xfailed**, 12 collected. Combined GUI/helper/fixture/retained checks:
 
 ```sh
 python -m pytest tests/gui tests/characterization tests/scientific please/io/tests please/model/tests -q
 ```
 
-Result: **95 passed, 44 xfailed**, 139 collected, no skips. The GUI selection
-alone now contains **18 passed, 25 xfailed**. Ruff's default checks pass for
+Result: **95 passed, 44 xfailed**, 139 collected, no skips. That GUI selection
+alone contained **18 passed, 25 xfailed**. Ruff's default checks pass for
 the added test files. Every expected failure was reproduced with its marker
 disabled or before adding the marker; all markers are strict and narrow.
 
@@ -30,12 +30,9 @@ values or the once-smoothed hand-calculated ramp, never normalized display
 values. Energy headers, fractional output, zero-based filenames and row counts
 are checked.
 
-For background association, two radius-five beam selections generate twelve
-actual automatic background windows. Each window receives a distinct impulse
-in frame `0..11` of an otherwise zero synthetic stack. The expected nonzero
-frame identifies the window independently of the area scaling defect. This
-checks ownership/order without treating incorrectly scaled intensity as the
-scientific oracle. Separate fractional-mean tests assert the correct scaling.
+The original background fixture painted production-returned centers and checked
+only nonzero indices. It has been replaced by the independent fixture below;
+the original counts above are historical, not the current suite total.
 
 | ID | Node under `tests/gui/test_exports.py` | Intended versus actual result | Owner |
 | --- | --- | --- | --- |
@@ -43,13 +40,75 @@ scientific oracle. Separate fractional-mean tests assert the correct scaling.
 | PHY-002 | `test_leed_average_export_keeps_equal_beam_weight` | Equal-weight window means 1 and 3 average to 2 in `curve.txt`; actual file has 3.46875 | Phase 3 |
 | PHY-006 | `test_time_export_uses_seconds_axis` (LEEM/LEED) | `[0,.25,.5,.75]`; actual `[-.1,0,.1,.2]` | Phases 3/4 |
 | PHY-006 | `test_time_export_labels_time_header` (LEEM/LEED) | `t\tI`; actual `E\tI` | Phases 3/4 |
-| PHY-008 | `test_export_associates_each_background_with_its_beam[1]` | Second beam's first background is the impulse in frame 6; actual is frame 1, from the first beam. First-beam association passes. | Phases 3/4 |
+| PHY-008 | `test_export_associates_each_background_with_its_beam[k-1]`, k=0..5 | Second beam's first background is the impulse in frame 6; actual is frame 1, from the first beam. First-beam association passes. | Phases 3/4 |
 | PHY-008 | `test_automatic_background_rejects_out_of_frame_windows` | Reject an unbounded background layout for beam center `(5,5)`, radius 5, in a 40×40 frame; actual stores six windows including negative coordinates | Phase 4 |
 
 The two-beam export produces the expected two beam files plus twelve background
-files, each with twelve correctly ordered energy rows. The helper text-writer
+files, each with fourteen correctly ordered energy rows. The helper text-writer
 checks separately prove float64/fractional serialization is preserved: the
 mean defect arises before writing. These tests do not claim validation of
 native file dialogs, cancellation, failed writes, all stale-selection states,
 manual desktop operation or other operating systems. Those retain Phase 4/5
 acceptance routes. Scientific algorithms are unchanged.
+
+## Independent background export oracle audit
+
+Executed 2026-12-02 on base `e8d4aca46584649cd80c2b18e666052b7903bd64`
+using `/tmp/please-current-verify-env/bin/python` in an isolated checkout.
+The contract consulted was `25e7765` (SC-EXTRACT and SC-EXPORT); production
+algorithms are unchanged. This closes the independent-value gap in Phase 1's
+export case, not the scientific defects or full Phase 1 acceptance.
+
+Fixture identity: a zero-filled uint16 `(160,200,14)` stack, energy `0..13`,
+no smoothing, beam centers `(column,row)=(50,80),(130,80)`, radius 5.
+Background radius is 1, with distance `5+10+1=16` and angle
+`pi/2+k*pi/3`. Hand-calculated, truncated nonnegative coordinates are:
+
+| Beam | Ordered background centers (column,row) |
+| --- | --- |
+| Left | `(50,96),(36,88),(36,72),(50,64),(63,72),(63,88)` |
+| Right | `(130,96),(116,88),(116,72),(130,64),(143,72),(143,88)` |
+
+The fixture writes only the center pixel of background j in frame j to j+1
+(j=0..11). Beam centers receive 13 in frame 12 and 14 in frame 13.
+Every other pixel is zero. These literals construct the data before invoking
+selection. Actual centers and radii must match the literals in fixture setup;
+geometry failures therefore cannot be swallowed by scientific xfail markers.
+Neither image values nor expected curves use production-returned geometry.
+
+`test_background_export_every_intensity[position-window]` has positions
+`left,right` and windows `beam,0,1,2,3,4,5` (14 nodes). Each exports one beam
+and six backgrounds through real Viewer/WorkerThread calls. Selecting the
+right beam alone avoids conflating its amplitude with the two-beam association
+defect. CSV parsing compares all fourteen rows, both numeric columns and the
+header, with `rtol=atol=1e-12`; expected intensities are zero except:
+
+| Export | Nonzero frame | Intended intensity | Actual intensity | ID |
+| --- | --- | --- | --- | --- |
+| Left beam | 12 | 13/121 | 0.13 | PHY-002 |
+| Right beam | 13 | 14/121 | 0.14 | PHY-002 |
+| Left background k=0..5 | k | (k+1)/9 | (k+1)/4: .25,.5,.75,1,1.25,1.5 | PHY-002 |
+| Right background k=0..5 | 6+k | (7+k)/9 | (7+k)/4: 1.75,2,2.25,2.5,2.75,3 | PHY-002 |
+
+`test_export_associates_each_background_with_its_beam[k-beam]` has twelve
+nodes. It compares every normalized intensity sample with an independent
+unit impulse, factoring out only amplitude to isolate PHY-008. Beam 0's
+six cases pass. Beam 1's six cases strictly xfail: expected frames 6..11,
+actual frames 1..6 respectively. Actual raw amplitudes are
+`.5,.75,1,1.25,1.5,1.75`, respectively. Intended raw amplitudes are
+`7/9,8/9,1,10/9,11/9,12/9`. The separate single-beam cases above establish
+amplitude correctness expectations without accepting legacy scaling.
+The filenames/header/axis case separately checks all fourteen two-beam files.
+
+Verification from repository root, using the Python executable above:
+
+| Command arguments after `python -m pytest` | Result |
+| --- | --- |
+| `tests/gui/test_exports.py -q` | 36 collected: 9 passed, 27 xfailed |
+| `tests/gui/test_exports.py -k 'every_intensity or associates' --runxfail -q` | 26 selected: 6 passed, 20 failed, 10 deselected; all 14 amplitude and six second-beam association assertions reproduced |
+| `tests/gui -q` | 67 collected: 23 passed, 44 xfailed |
+
+No skips, collection errors or unexpected failures in the marked runs.
+`ruff check tests/gui/test_exports.py` and `git diff --check` pass. The existing
+AGENTS.md GUI command and prerequisites are unchanged. PHY-002 remains owned
+by Phase 3; PHY-008 remains owned by Phases 3/4.
