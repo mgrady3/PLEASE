@@ -126,6 +126,16 @@ See [fixtures.md](docs/modernization/fixtures.md#running-the-checks) and
 defect reasons and current-runtime verification. Do not recreate the superseded
 historical environment for continued implementation.
 
+Legacy reader checks import PyQt6, supplied by the locked environment, but
+this selection needs no display or Qt event loop. Strict expected failures
+cover reproduced image fidelity, filename filtering, and configuration
+validation defects; an unexpected pass must be reviewed. Full legacy GUI
+collection is not part of these commands. See
+[fixtures.md](docs/modernization/fixtures.md#running-the-checks) and
+[reader/configuration checks](docs/modernization/reader-config-checks.md) for
+execution evidence and exact defect nodes. Do not recreate the superseded
+historical environment for continued implementation.
+
 ## Offscreen GUI characterization
 
 After current-runtime setup, run from the repository root:
@@ -137,13 +147,3 @@ and desktop defects; unexpected passes require review. See the
 counts, independent expectations and limitations.
 The same selection includes real worker/file exports with mocked dialog choices;
 see [export evidence](docs/modernization/export-characterization.md).
-
-Legacy reader checks import PyQt6, supplied by the locked environment, but
-this selection needs no display or Qt event loop. Strict expected failures
-cover reproduced image fidelity, filename filtering, and configuration
-validation defects; an unexpected pass must be reviewed. Full legacy GUI
-collection is not part of these commands. See
-[fixtures.md](docs/modernization/fixtures.md#running-the-checks) and
-[reader/configuration checks](docs/modernization/reader-config-checks.md) for
-execution evidence and exact defect nodes. Do not recreate the superseded
-historical environment for continued implementation.
