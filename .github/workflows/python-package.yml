@@ -25,6 +25,10 @@ jobs:
         enable-cache: true
     - name: Install dependencies
       run: uv sync --locked
+    - name: Install Qt runtime libraries
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y libegl1
     - name: Run runtime, model, and hook checks
       run: uv run --locked python -m pytest tests/runtime please/model/tests scripts/tests
     - name: Build the existing package

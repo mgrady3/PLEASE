@@ -24,7 +24,11 @@ Use `--python /absolute/path/to/python3.15` when Python is not discoverable.
 Current uv can provision the pinned Python automatically; see
 [runtime evidence](docs/modernization/runtime.md) for isolated setup and exact
 execution results. No global Python installation is changed.
-The tests use Qt's offscreen platform and require no display. Start the desktop
+On Ubuntu, install Qt's native EGL dependency before running GUI tests or the
+desktop: `sudo apt-get update`, then
+`sudo apt-get install --no-install-recommends -y libegl1` (from any directory).
+The tests use Qt's offscreen platform and require no display, but still need
+native Qt libraries. Start the desktop
 from the repository root with `uv run --locked python source/main.py`; it requires
 a working display. For bounded headless startup checks, set
 `QT_QPA_PLATFORM=offscreen` and use a timeout; a timeout is not shutdown acceptance.

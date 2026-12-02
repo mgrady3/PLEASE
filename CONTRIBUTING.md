@@ -14,6 +14,16 @@ require a display. Optional notebook tooling is installed with
 Current uv can provision the pinned Python automatically. See
 [runtime evidence](docs/modernization/runtime.md) for verified isolated setup,
 interpreter selection, and dependency versions.
+On Ubuntu, also install Qt's native EGL dependency from any directory before
+running GUI tests or launching the desktop:
+
+```sh
+sudo apt-get update
+sudo apt-get install --no-install-recommends -y libegl1
+```
+
+Offscreen GUI tests still require native Qt libraries. CI installs this package
+before running the unchanged runtime checks.
 Launch the PyQt6 desktop from the repository root with
 `uv run --locked python source/main.py` on a machine with a working display.
 The runtime tests exercise a real Qt window offscreen and close it explicitly.
