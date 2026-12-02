@@ -38,6 +38,20 @@ rejected by `safe_load`; this intentional compatibility restriction avoids
 constructing Python objects from configuration files. Missing time-series keys
 retain their legacy defaults. Invalid schema handling is still Phase 3 work.
 
+### Recording the current baseline
+
+After `uv sync --locked`, run from the repository root:
+
+```sh
+QT_QPA_PLATFORM=offscreen uv run --locked python scripts/record_baseline.py /tmp/please-baseline-new
+```
+
+Choose an empty output directory. The probe needs no display and leaves tracked
+samples unchanged. It records real four-frame imports, plot/export values,
+screenshots, timings, and close behavior. See the
+[baseline report](docs/modernization/baseline.md) for the reproduced LEED area
+defect and limits on performance, scientific, and desktop acceptance.
+
 ## Code Guidelines
 I generally try to follow the PEP-8 python coding convention. However, I have not adhered to this with 100% strictness. Notable departures include a maximum allowed line length of 120 characters and sometimes unorthodox naming conventions. Many variables and methods in the source code require long names to be adequately descriptive. I favor descriptive naming at the expense of longer lines in the source code. Also, I choose to capitalize the acronyms LEEM and LEED which feature in numerous variable and method names. This sometimes leads to unorthodox naming compared to that suggested by PEP-8. When contributing to this source code, I simply ask that any and all variables, methods, and classes be labeled in a descriptive manner with LEEM/LEED capitalized. Outside of that, I do not ask that you must follow PEP-8 with 100% strictness.
 
